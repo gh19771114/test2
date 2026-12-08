@@ -154,10 +154,9 @@ export const latestNews: NewsItem[] = [
 ・送信元とされる人に確認する場合は、送られてきたメールには返信はせずに、電話などの別の方法でご確認してください。
 
 当社では、突発的な金銭の振り込みやSNSでの連絡指示をメール等で行うことは一切ございません。`,
-    isPinned: true,
+    isPinned: false,
     isNotice: true,
     category: '通知',
-    pinnedOrder: -1,
     displayLocales: ['ja'],
   },
   {
