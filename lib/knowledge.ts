@@ -105,6 +105,14 @@ export type NewsItem = {
 // 注意：title 和 content 现在通过翻译文件提供，使用翻译键：news.items.{slug}.title 和 news.items.{slug}.content
 export const latestNews: NewsItem[] = [
   {
+    date: '2026-12-08',
+    slug: '2026-year-end-holiday-notice',
+    isPinned: true,
+    pinnedOrder: -3,
+    isNotice: true,
+    category: '通知',
+  },
+  {
     date: '2026-10-23',
     slug: '2026-10-23-customer-harassment-policy-update',
     href: '/customer-harassment',
