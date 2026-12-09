@@ -10,7 +10,7 @@ import { useLanguage, type Language } from '@/contexts/LanguageContext'
 import { useTContent } from '@/hooks/useTContent'
 import { languageToHomePath, isLocaleHomePath } from '@/lib/home-root-redirect'
 import { normalizePathname } from '@/lib/home-path-locale'
-import { localizePath, switchLocaleInPath } from '@/lib/locale-routing'
+import { localizePath, stripLocalePrefix, switchLocaleInPath } from '@/lib/locale-routing'
 
 // 使用 Unicode 转义序列确保在所有系统上都能正确显示
 const languages = [
@@ -414,7 +414,7 @@ const Header = ({ topOffset }: { topOffset?: string }) => {
                                             setHoveredChild(null)
                                           }}
                                         >
-                                          <span className={subChild.href === '/wuye/zengzhi' ? 'nav-rainbow-flash' : ''}>
+                                          <span className={stripLocalePrefix(subChild.href) === '/wuye/zengzhi' ? 'nav-rainbow-flash' : ''}>
                                             {subChild.name}
                                           </span>
                                         </a>
@@ -622,7 +622,7 @@ const Header = ({ topOffset }: { topOffset?: string }) => {
                                                 setExpandedMobileChild(null)
                                               }}
                                             >
-                                              <span className={subChild.href === '/wuye/zengzhi' ? 'nav-rainbow-flash' : ''}>
+                                              <span className={stripLocalePrefix(subChild.href) === '/wuye/zengzhi' ? 'nav-rainbow-flash' : ''}>
                                                 {subChild.name}
                                               </span>
                                             </a>
