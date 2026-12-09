@@ -8,11 +8,12 @@ import { getLatestNews } from '@/lib/knowledge'
 import { getJapanRealEstateNewsById } from '@/data/japanRealEstateNews'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useRssTranslations } from '@/hooks/useRssTranslations'
+import { localizePath } from '@/lib/locale-routing'
 
 type LatestItem = { slug: string; date: string; href?: string; title?: string; content?: string; realEstateId?: string; isPinned?: boolean; pinnedOrder?: number; category?: string; isNotice?: boolean; displayLocales?: string[] } | { slug: string; date: string; title: string; source: string; link: string }
 
 export default function NewsListPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { getTitle: getRssTitle } = useRssTranslations()
   const [items, setItems] = useState<LatestItem[]>(() => getLatestNews())
   useEffect(() => {
@@ -34,7 +35,15 @@ export default function NewsListPage() {
     }
     return 'title' in news && news.title ? news.title : getNewsTitle(news.slug)
   }
-  const getItemHref = (news: LatestItem) => ('href' in news && news.href ? news.href : news.slug.startsWith('rss-') ? `/news/rss/${news.slug.slice(4)}` : `/news/${news.slug}`)
+  const getItemHref = (news: LatestItem) =>
+    localizePath(
+      'href' in news && news.href
+        ? news.href
+        : news.slug.startsWith('rss-')
+          ? `/news/rss/${news.slug.slice(4)}`
+          : `/news/${news.slug}`,
+      language
+    )
 
   const getCategoryLabel = (news: LatestItem) => {
     if ('category' in news && news.category) {
@@ -87,14 +96,14 @@ export default function NewsListPage() {
             {/* 不动产动向解读入口 + 精选房地产新闻入口 */}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/news/real-estate-outlook"
+                href={localizePath('/news/real-estate-outlook', language)}
                 className="inline-flex items-center gap-3 rounded-xl bg-navy-800 text-white px-5 py-3 hover:bg-navy-700 transition-colors shadow-md"
               >
                 <BarChart3 className="w-6 h-6" />
                 <span className="font-semibold">{t('news.outlookEntry')}</span>
               </Link>
               <Link
-                href="/news/real-estate-screened"
+                href={localizePath('/news/real-estate-screened', language)}
                 className="inline-flex items-center gap-3 rounded-xl border-2 border-navy-600 text-navy-800 px-5 py-3 hover:bg-navy-50 transition-colors shadow-sm"
               >
                 <Filter className="w-6 h-6" />
@@ -148,7 +157,7 @@ export default function NewsListPage() {
             {/* 返回按钮 */}
             <div className="mt-12 pt-8 border-t border-gray-300">
               <Link
-                href="/"
+                href={localizePath('/', language)}
                 className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

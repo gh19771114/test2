@@ -12,6 +12,7 @@ import { caseIds, caseDates, caseImages, caseCategoryGroups } from '@/lib/casesD
 import { activeManagedPropertyCards, getManagedPropertyTitle } from '@/lib/managedProperties'
 import { investmentProperties } from '@/app/touzi/propertyData'
 import { maimaiAllPropertyCards } from '@/app/maimai/propertiesData'
+import { localizePath } from '@/lib/locale-routing'
 
 // 仅对“Logo 类图片”使用 contain + 留白；本社大楼为照片类，需贴边显示
 const shouldContainImage = (src: string) => /(^|\/)(helte|logo)\b/i.test(src) || /logo/i.test(src)
@@ -417,7 +418,7 @@ export default function CasesPage() {
                           className="flex-shrink-0 w-80"
                         >
                           <Link
-                            href={caseItem.href}
+                            href={localizePath(caseItem.href, language)}
                             className="block h-full bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 group flex flex-col maimai-property-card"
                           >
                             <div className="relative h-48 bg-gray-200 overflow-hidden">
@@ -492,7 +493,7 @@ export default function CasesPage() {
                         ) : null}
 
                         {caseItem.href ? (
-                          <Link href={caseItem.href}>
+                          <Link href={localizePath(caseItem.href, language)}>
                             <h3 className="text-xl font-semibold text-navy-900 mb-2 hover:text-blue-600 transition-colors cases-card-title">
                               {caseItem.title}
                             </h3>

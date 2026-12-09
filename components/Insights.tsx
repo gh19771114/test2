@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTContent } from '@/hooks/useTContent'
 import { useRssTranslations } from '@/hooks/useRssTranslations'
+import { localizePath } from '@/lib/locale-routing'
 
 type LatestItem = { slug: string; date: string; href?: string; title?: string; content?: string; realEstateId?: string; isPinned?: boolean; category?: string; isNotice?: boolean; pinnedOrder?: number; displayLocales?: string[] } | { slug: string; date: string; title: string; source: string; link: string }
 
@@ -103,7 +104,15 @@ const Insights = () => {
     }
     return 'title' in item && item.title ? item.title : getNewsTitle(item.slug)
   }
-  const getItemHref = (item: LatestItem) => ('href' in item && item.href ? item.href : item.slug.startsWith('rss-') ? `/news/rss/${item.slug.slice(4)}` : `/news/${item.slug}`)
+  const getItemHref = (item: LatestItem) =>
+    localizePath(
+      'href' in item && item.href
+        ? item.href
+        : item.slug.startsWith('rss-')
+          ? `/news/rss/${item.slug.slice(4)}`
+          : `/news/${item.slug}`,
+      contentLanguage
+    )
 
   const getEncyclopediaTitle = (slug: string, fallback?: string) => {
     const translated = t(`encyclopedia.items.${slug}.title`)
@@ -283,7 +292,7 @@ const Insights = () => {
               <div className="flex items-center gap-4 md:justify-between">
                 <span className="text-sm text-gray-500">{t('home.insights.subtitle')}</span>
                 <Link 
-                  href="/news" 
+                  href={localizePath('/news', contentLanguage)} 
                   className="text-sm text-navy-600 hover:text-navy-700 font-medium underline"
                 >
                   {t('home.insights.viewAll')}
@@ -308,7 +317,7 @@ const Insights = () => {
                         }`}>
                           {getCategoryLabel(item)}
                         </span>
-                        <span suppressHydrationWarning>{isMounted ? getItemTitle(item) : ''}</span>
+                        <span suppressHydrationWarning>{getItemTitle(item)}</span>
                       </p>
                       <p className="text-xs text-gray-400 mt-1">{item.date}</p>
                     </div>
@@ -351,7 +360,7 @@ const Insights = () => {
                           }`}>
                             {getCategoryLabel(item)}
                           </span>
-                          <span suppressHydrationWarning>{isMounted ? getItemTitle(item) : ''}</span>
+                          <span suppressHydrationWarning>{getItemTitle(item)}</span>
                         </p>
                         <p className="text-xs text-gray-400 mt-1">{item.date}</p>
                       </div>
@@ -368,7 +377,7 @@ const Insights = () => {
               <div className="flex items-center gap-4 md:justify-between">
                 <span className="text-sm text-gray-500">{t('home.insights.encyclopediaSubtitle')}</span>
                 <Link 
-                  href="/encyclopedia" 
+                  href={localizePath('/encyclopedia', contentLanguage)} 
                   className="text-sm text-navy-600 hover:text-navy-700 font-medium underline"
                 >
                   {t('home.insights.encyclopediaViewAll')}
@@ -392,14 +401,14 @@ const Insights = () => {
                 {encyclopediaLoopList.map((item, index) => (
                   <Link
                     key={`${item.slug}-${index}`}
-                    href={`/encyclopedia/${item.slug}`}
+                    href={localizePath(`/encyclopedia/${item.slug}`, contentLanguage)}
                       className="block px-6 py-4 border-b-2 border-gray-200 hover:bg-gray-50 transition-colors cursor-pointer insights-encyclopedia-item"
                   >
                     <p className="text-gray-800 font-medium mb-1 hover:text-navy-700 transition-colors">
-                      <span suppressHydrationWarning>{isMounted ? getEncyclopediaTitle(item.slug, item.title) : ''}</span>
+                      <span suppressHydrationWarning>{getEncyclopediaTitle(item.slug, item.title)}</span>
                     </p>
                     <span className="inline-flex items-center px-3 py-1 text-xs rounded-full bg-blue-50 text-blue-600 border border-blue-100" suppressHydrationWarning>
-                      {isMounted ? getEncyclopediaTag(item.slug, item.tag) : ''}
+                      {getEncyclopediaTag(item.slug, item.tag)}
                     </span>
                   </Link>
                 ))}

@@ -54,34 +54,35 @@ const KEYWORDS_ZH_CN = [
 ]
 
 const KEYWORDS_ZH_TW = [
+  '東京買房',
+  '日本買房',
+  '日本不動產仲介',
+  '日本包租代管',
+  '日本物業管理',
+  '東京置產',
+  '日本房地產投資',
   'Bourn Mark',
-  'BournMark',
   '川雨流痕',
-  '日本不動產',
-  '日本房產',
-  '買賣中介',
-  '物業管理',
-  '投資顧問',
-  '東京房產',
+  '株式会社ボーンマーク',
 ]
 
 const KEYWORDS_ZH_HK = [
-  'Bourn Mark',
-  'BournMark',
-  '川雨流痕',
+  '東京買樓',
+  '日本買樓',
+  '日本物業管理',
+  '日本放租管理',
+  '日本地產代理',
   '日本不動產',
-  '日本樓',
-  '買賣中介',
-  '物業管理',
-  '投資顧問',
-  '東京房產',
+  'Bourn Mark',
+  '川雨流痕',
+  '株式会社ボーンマーク',
 ]
 
 export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
   ja: {
-    title: '株式会社ボーンマーク（Bourn Mark）川雨流痕-日本の不動産売買・投資用物件の管理',
+    title: '株式会社ボーンマーク（Bourn Mark）｜東京の不動産売買仲介・投資用物件管理',
     description:
-      '株式会社ボーンマーク（Bourn Mark）川雨流痕は、日本の不動産売買、投資用物件の管理、関連コンサルティングを提供します。',
+      '株式会社ボーンマーク（Bourn Mark／川雨流痕）は、東京を中心に日本の不動産売買仲介、投資用物件の管理、資産バリューアップおよび海外企業の日本進出支援を提供します。',
     keywords: KEYWORDS_JA,
     htmlLang: 'ja',
     canonicalPath: '/jp',
@@ -89,9 +90,9 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
     webPageInLanguage: 'ja',
   },
   en: {
-    title: '株式会社ボーンマーク Bourn Mark - Japan Real Estate Sales, Investment & Property Management',
+    title: 'Tokyo Real Estate Sales, Investment & Property Management | Bourn Mark Japan',
     description:
-      'Professional Japan real estate sales, investment property management, and advisory services by Bourn Mark.',
+      'Bourn Mark Co., Ltd. provides Tokyo real estate brokerage, investment property management, asset value-up, and Japan market-entry advisory for overseas investors.',
     keywords: KEYWORDS_EN,
     htmlLang: 'en',
     canonicalPath: '/en',
@@ -99,8 +100,9 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
     webPageInLanguage: 'en',
   },
   'zh-cn': {
-    title: '株式会社ボーンマーク Bourn Mark 川雨流痕-专业的日本房地产买卖和投资物业管理公司',
-    description: '川雨流痕（Bourn Mark）提供专业的日本房地产买卖中介、投资物业管理及相关咨询服务。',
+    title: '东京买房・日本不动产买卖中介与投资物业管理｜Bourn Mark 川雨流痕',
+    description:
+      '川雨流痕（Bourn Mark／株式会社ボーンマーク）深耕东京不动产，为个人与企业投资者提供日本买房买卖中介、投资物业托管、资产增值与企业赴日落地一站式服务。',
     keywords: KEYWORDS_ZH_CN,
     htmlLang: 'zh-CN',
     canonicalPath: '/zh-cn',
@@ -108,8 +110,9 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
     webPageInLanguage: 'zh-CN',
   },
   'zh-tw': {
-    title: '株式会社ボーンマーク Bourn Mark 川雨流痕-專業的日本房地產買賣與投資物業管理公司',
-    description: '川雨流痕（Bourn Mark）提供專業的日本房地產買賣中介、投資物業管理及相關諮詢服務。',
+    title: '東京買房・日本不動產仲介與包租代管｜Bourn Mark 川雨流痕',
+    description:
+      'Bourn Mark（株式会社ボーンマーク／川雨流痕）深耕東京不動產十餘年，專為台灣與海外投資人提供日本買房仲介、投資物業管理、包租代管及企業赴日落地一站式服務。',
     keywords: KEYWORDS_ZH_TW,
     htmlLang: 'zh-TW',
     canonicalPath: '/zh-tw',
@@ -117,8 +120,9 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
     webPageInLanguage: 'zh-TW',
   },
   'zh-hk': {
-    title: '株式会社ボーンマーク Bourn Mark 川雨流痕-專業的日本房地產買賣與投資物業管理公司',
-    description: '川雨流痕（Bourn Mark）提供專業的日本房地產買賣中介、投資物業管理及相關諮詢服務。',
+    title: '東京買樓・日本物業買賣及放租管理｜Bourn Mark 川雨流痕',
+    description:
+      'Bourn Mark（株式会社ボーンマーク／川雨流痕）紮根東京地產市場，為香港及海外買家提供日本買樓代理、投資物業放租管理、資產增值及企業進駐日本一站式支援。',
     keywords: KEYWORDS_ZH_HK,
     htmlLang: 'zh-HK',
     canonicalPath: '/zh-hk',
@@ -127,14 +131,15 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
   },
 }
 
-export function hreflangAlternateLanguages(): Record<string, string> {
+export function hreflangAlternateLanguages(innerPath = '/'): Record<string, string> {
+  const cleanInner = innerPath === '/' ? '' : innerPath.startsWith('/') ? innerPath : `/${innerPath}`
   return {
-    ja: `${SITE_URL}/jp`,
-    en: `${SITE_URL}/en`,
-    'zh-CN': `${SITE_URL}/zh-cn`,
-    'zh-TW': `${SITE_URL}/zh-tw`,
-    'zh-HK': `${SITE_URL}/zh-hk`,
-    'x-default': `${SITE_URL}/`,
+    ja: `${SITE_URL}/jp${cleanInner}`,
+    en: `${SITE_URL}/en${cleanInner}`,
+    'zh-CN': `${SITE_URL}/zh-cn${cleanInner}`,
+    'zh-TW': `${SITE_URL}/zh-tw${cleanInner}`,
+    'zh-HK': `${SITE_URL}/zh-hk${cleanInner}`,
+    'x-default': `${SITE_URL}/jp${cleanInner}`,
   }
 }
 
@@ -142,12 +147,12 @@ export function buildHomeMetadata(locale: HomeLocale): Metadata {
   const c = HOME_SEO[locale]
   const canonical = `${SITE_URL}${c.canonicalPath}`
   return {
-    title: c.title,
+    title: { absolute: c.title },
     description: c.description,
     keywords: c.keywords,
     alternates: {
       canonical,
-      languages: hreflangAlternateLanguages(),
+      languages: hreflangAlternateLanguages('/'),
     },
     openGraph: {
       title: c.title,

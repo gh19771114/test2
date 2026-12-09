@@ -7,9 +7,10 @@ import { ArrowLeft, Building2, Clock, MapPin, Train, TrendingUp, X } from 'lucid
 import PageLayout from '@/components/PageLayout'
 import MaimaiPhotosMap from '@/components/MaimaiPhotosMap'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function NikkoPalaceMinamiAzabuClient() {
-  const { t, tTitle } = useLanguage()
+  const { t, tTitle, language } = useLanguage()
   const p = t('maimai.propertyDetail.properties.nikko-palace-minami-azabu-102-103', { returnObjects: true }) as any
   const displayTitle = tTitle('maimai.properties.buildings.nikkoPalaceMinamiAzabu102103')
   const labels = t('maimai.propertyDetail.labels', { returnObjects: true }) as any
@@ -54,7 +55,7 @@ export default function NikkoPalaceMinamiAzabuClient() {
           <div className="container-custom">
             <div className="mx-auto max-w-6xl">
               <Link
-                href="/maimai"
+                href={localizePath('/maimai', language)}
                 className="mb-6 inline-flex items-center gap-2 rounded-lg bg-white/80 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-white hover:text-slate-900 shadow-sm"
               >
                 <ArrowLeft className="h-4 w-4" />

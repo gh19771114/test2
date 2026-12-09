@@ -2,10 +2,10 @@
 
 import { usePathname } from 'next/navigation'
 import { useMemo } from 'react'
+import { parseLocalePath } from '@/lib/locale-routing'
 
 const SITE_URL = 'https://bournmark.com'
 
-// 路径片段对应的面包屑名称（英文，供搜索引擎用，不显示在页面上）
 const SEGMENT_NAMES: Record<string, string> = {
   company: 'Company',
   overview: 'Overview',
@@ -18,12 +18,13 @@ const SEGMENT_NAMES: Record<string, string> = {
   kaiyaku: 'Kaiyaku',
   preview: 'Preview',
   privacy: 'Privacy Policy',
+  'customer-harassment': 'Customer Harassment Policy',
   cases: 'Cases',
   encyclopedia: 'Encyclopedia',
   news: 'News',
   maimai: 'For Sale',
   touzi: 'Investment',
-  qichu: 'Qichu',
+  qichu: 'Market Entry',
   wuye: 'Property Management',
   shouzhi: 'Income & Expense',
   baoxian: 'Insurance',
@@ -31,36 +32,43 @@ const SEGMENT_NAMES: Record<string, string> = {
   xiushan: 'Repair',
   ruzhu: 'Move-in',
   zulin: 'Rental',
+  broker: 'Broker',
+  agent: 'Agent',
 }
 
 function getSegmentName(segment: string): string {
   return SEGMENT_NAMES[segment] ?? segment
 }
 
-/**
- * 仅输出 BreadcrumbList 的 JSON-LD script，不渲染任何可见内容，供搜索引擎使用。
- */
 export function BreadcrumbStructuredData() {
   const pathname = usePathname()
   const jsonLd = useMemo(() => {
-    const segments = (pathname ?? '/').split('/').filter(Boolean)
+    const parsed = parseLocalePath(pathname ?? '/')
+    const prefix = parsed.prefix ?? ''
+    const homeName = parsed.localeInfo?.homeLabel ?? 'Home'
+    const homeUrl = prefix ? `${SITE_URL}${prefix}` : `${SITE_URL}/jp`
+
+    const innerSegments =
+      parsed.innerPath === '/' ? [] : parsed.innerPath.split('/').filter(Boolean)
+
     const itemListElement = [
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
-        item: SITE_URL + '/',
+        name: homeName,
+        item: homeUrl,
       },
-      ...segments.map((segment, index) => {
-        const path = '/' + segments.slice(0, index + 1).join('/')
+      ...innerSegments.map((segment, index) => {
+        const subPath = '/' + innerSegments.slice(0, index + 1).join('/')
         return {
           '@type': 'ListItem',
           position: index + 2,
           name: getSegmentName(segment),
-          item: SITE_URL + path,
+          item: `${SITE_URL}${prefix}${subPath}`,
         }
       }),
     ]
+
     return {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

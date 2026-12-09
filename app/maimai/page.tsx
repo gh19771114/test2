@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Building2, TrendingUp, Award, FileText, ArrowRight, ArrowDown, CheckCircle2, X, Calculator } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { maimaiPropertiesNoFee, maimaiPropertiesWithFee } from './propertiesData'
+import { localizePath } from '@/lib/locale-routing'
 
 const currencyLocales: Record<string, string> = {
   JPY: 'ja-JP',
@@ -648,7 +649,7 @@ export default function MaiMaiPage() {
                     property.href ? (
                       <Link
                         key={index}
-                        href={property.href}
+                        href={localizePath(property.href, language)}
                         className="flex-shrink-0 w-80 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer block group flex flex-col maimai-property-card"
                       >
                         <div className="relative h-48 bg-gray-200 overflow-hidden">
@@ -797,7 +798,7 @@ export default function MaiMaiPage() {
                     property.href ? (
                       <Link
                         key={index}
-                        href={property.href}
+                        href={localizePath(property.href, language)}
                         className="flex-shrink-0 w-80 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer block group flex flex-col maimai-property-card"
                       >
                         <div className="relative h-48 bg-gray-200">

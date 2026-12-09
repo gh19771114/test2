@@ -12,11 +12,11 @@
     "backToHome": "返回首頁"
   },
   "hero": {
-    "pageTitle": "株式会社ボーンマーク Bourn Mark 川雨流痕-專業的日本房地產買賣與投資物業管理公司",
+    "pageTitle": "東京買樓・日本物業買賣及放租管理｜Bourn Mark 川雨流痕",
     "headlineLine1": "讓您在日本的",
-    "headlineLine2": "房產投資",
+    "headlineLine2": "物業投資",
     "headlineLine3": "更省心 更增值",
-    "subtext": "深耕日本不動產，為您提供從購房投資、物業管理到企業拓展的全鏈條支持，助力資產穩健增值。"
+    "subtext": "紮根東京地產市場，為香港及海外買家提供日本買樓代理、放租託管、物業管理以至企業進駐日本的一站式支援。"
   },
   "navigation": {
     "business": "業務介紹",
@@ -67,34 +67,34 @@
   "home": {
     "insights": {
       "title": "最新資訊",
-      "subtitle": "實時關注日本房產動態",
+      "subtitle": "緊貼日本樓市動態與海外置業政策",
       "viewAll": "查看全部",
-      "encyclopediaTitle": "日本房產投資百科",
-      "encyclopediaSubtitle": "系統解讀投資要點",
+      "encyclopediaTitle": "日本買樓投資百科",
+      "encyclopediaSubtitle": "全面解讀日本置業與稅務要點",
       "encyclopediaViewAll": "查看全部",
       "noNews": "暫無最新資訊"
     },
     "services": {
       "title": "主要業務",
-      "subtitle": "從選房買賣到資產運營，再到企業落地，我們以一站式服務陪伴您在日本的每一步投資與發展。",
+      "subtitle": "從東京睇樓買賣、放租物業管理到企業進駐日本，以一站式專業服務陪伴您的每一步資產配置。",
       "wuye": {
-        "title": "物業管理",
-        "description": "為在日本持有房產的個人與機構業主提供全流程託管服務。包括租賃管理、收支統計、內裝修繕、稅務申報，確保資產穩健運營。",
+        "title": "物業管理及放租",
+        "description": "為在日本持有物業的個人及機構業主提供全流程托管服務，包括放租招客、透明收支報表、維修保養及稅務申報協辦。",
         "features": [
-          "租客篩選與簽約",
-          "租金收取與帳目透明",
-          "定期巡檢與應急維修",
-          "保險與稅費協辦"
+          "租客審核與租約簽訂",
+          "準時收租與清晰帳目",
+          "定期巡查與緊急維修",
+          "火險地震險及稅務協辦"
         ]
       },
       "maimai": {
-        "title": "買賣仲介",
-        "description": "針對住宅、公寓、整棟樓宇及商用物業提供全流程購置與出售服務，助您高效匹配優質項目。",
+        "title": "買賣代理",
+        "description": "針對東京住宅公寓、全幢大廈及商業物業提供全流程買賣代理服務，助您精準配對優質放盤。",
         "features": [
-          "嚴選投資房源",
-          "一對一顧問陪同",
-          "稅務與貸款協調",
-          "交割與法律支持"
+          "嚴選東京投資筍盤",
+          "一對一置業顧問跟進",
+          "日本稅務及按揭協調",
+          "成交過戶及法律支援"
         ]
       },
       "qichu": {
@@ -131,34 +131,34 @@
       "formTitle": "留言表單",
       "companyName": "公司名稱",
       "name": "聯絡人姓名",
-      "email": "郵箱地址",
-      "message": "留言",
+      "email": "電郵地址",
+      "message": "查詢內容",
       "required": "必填",
-      "submit": "提交",
+      "submit": "遞交",
       "consultation": "聯絡我們預約諮詢",
-      "submitButton": "提交信息",
-      "submitHint": "提交後，我們將在一個工作日內與您確認需求並安排專屬顧問。",
+      "submitButton": "遞交查詢",
+      "submitHint": "遞交後，我們將於一個工作天內與您聯絡並安排專屬置業顧問。",
       "placeholders": {
-        "company": "如：東京藍海股份有限公司",
-        "name": "請輸入姓名",
+        "company": "例如：東京藍海有限公司",
+        "name": "請輸入聯絡人姓名",
         "email": "example@company.com",
-        "message": "請描述您的需求或希望了解的服務內容"
+        "message": "請簡述您感興趣的日本買樓、放租管理或企業落地需求"
       },
       "confirm": {
-        "title": "確認信息",
-        "hint": "請確認以下信息無誤後點擊\"發送\"。如需修改，請點擊\"修改\"按鈕。",
+        "title": "確認資料",
+        "hint": "請確認以下資料無誤後點擊「確認發送」。如需修改，請點擊「修改資料」。",
         "send": "確認發送",
         "sending": "發送中...",
-        "edit": "修改信息",
+        "edit": "修改資料",
         "notProvided": "未填寫"
       },
       "errors": {
         "recaptchaRequired": "請完成機器人驗證",
         "recaptchaFailed": "機器人驗證失敗，請重試",
         "sendFailed": "發送失敗",
-        "submitFailed": "提交失敗，請稍後重試。"
+        "submitFailed": "遞交失敗，請稍後重試。"
       },
-      "success": "信息已提交，我們會盡快與您聯絡。",
+      "success": "查詢已遞交，我們將盡快與您聯絡。",
       "faxMail": {
         "subject": "發送傳真",
         "body": "請附上傳真內容或相關文件，我們的顧問會盡快回覆。"
@@ -167,8 +167,8 @@
       "contactInfo": {
         "copy": "複製",
         "email": {
-          "title": "電子郵箱",
-          "description": "我們將在 24 小時內回覆您的諮詢"
+          "title": "電郵地址",
+          "description": "我們將在 24 小時內回覆您的查詢"
         },
         "phone": {
           "title": "聯絡電話",
@@ -221,20 +221,14 @@
     },
     "realEstate": {
       "reuters-mansion-dec2025": {
-        "title": "首都圈新建公寓12月供應下降，價格持續走高",
-        "summary": "路透報道指，2025年12月首都圈新建分售公寓供應量按年減少6%，已連續3個月下滑，但每戶平均價格卻上升15.5%，連續8個月走高。全年供應量跌至自1973年以來最低水平，平均價格卻創歷史新高，呈現典型「量縮價升」格局，對自住及投資買家都是壓力極大的環境。"
+        "title": "首都圈新建公寓12月供應下降，價格卻持續走高",
+        "summary": "不動產經濟研究所的數據顯示，2025年12月首都圈新建分售公寓推出戶數按年減少6%，已連續3個月下滑，但每戶平均價格卻上升15.5%，並連續8個月走高。2025年全年新建公寓供應量降至自1973年以來最低水平，平均價格卻創歷史新高，呈現典型「量縮價升」格局，對自住及投資買家而言都是壓力極大的市況。"
       }
     },
     "category": {
       "notice": "通知",
       "news": "News！",
       "companyActivity": "公司活動"
-    },
-    "realEstate": {
-      "reuters-mansion-dec2025": {
-        "title": "首都圈新建公寓12月供應下降，價格卻持續走高",
-        "summary": "不動產經濟研究所的數據顯示，2025年12月首都圈新建分售公寓推出戶數按年減少6%，已連續3個月下滑，但每戶平均價格卻上升15.5%，並連續8個月走高。2025年全年新建公寓供應量降至自1973年以來最低水平，平均價格卻創歷史新高，呈現典型「量縮價升」格局，對自住及投資買家而言都是壓力極大的市況。"
-      }
     },
     "items": {
       "2026-10-23-customer-harassment-policy-update": {
@@ -376,7 +370,13 @@
       "desc": "全國地價連續多期上升，都心及周邊價格高騰",
       "yAxisNote": "較 2024上 累計漲幅（%）0～30%",
       "footer": "全國地價連續8期上升 · 約兩年漲幅約28%",
-      "labels": ["2024上", "2024下", "2025上", "2025下", "2026初"]
+      "labels": [
+        "2024上",
+        "2024下",
+        "2025上",
+        "2025下",
+        "2026初"
+      ]
     },
     "marketHeat": {
       "title": "市場熱度與風險",
@@ -385,23 +385,45 @@
       "risksTitle": "主要風險"
     },
     "opportunities": [
-      { "name": "都心優質資產需求" },
-      { "name": "外資流入意願" }
+      {
+        "name": "都心優質資產需求"
+      },
+      {
+        "name": "外資流入意願"
+      }
     ],
     "risks": [
-      { "name": "建設成本壓力" },
-      { "name": "再開發延期/中止" },
-      { "name": "塔樓/投機過熱擔憂" }
+      {
+        "name": "建設成本壓力"
+      },
+      {
+        "name": "再開發延期/中止"
+      },
+      {
+        "name": "塔樓/投機過熱擔憂"
+      }
     ],
     "funding": {
       "title": "資金與投資者結構",
       "desc": "外資持續流入，銀行不動產融資達高水準"
     },
     "fundingSources": [
-      { "name": "銀行不動產融資", "desc": "9年ぶり高水準" },
-      { "name": "外資/基金", "desc": "日本買い継続" },
-      { "name": "J-REIT・機構", "desc": "安定運用" },
-      { "name": "個人/其他", "desc": "NISA等" }
+      {
+        "name": "銀行不動產融資",
+        "desc": "9年ぶり高水準"
+      },
+      {
+        "name": "外資/基金",
+        "desc": "日本買い継続"
+      },
+      {
+        "name": "J-REIT・機構",
+        "desc": "安定運用"
+      },
+      {
+        "name": "個人/其他",
+        "desc": "NISA等"
+      }
     ],
     "future": {
       "title": "未來 1–3 年預期",
@@ -410,10 +432,22 @@
       "trendNeutral": "分化"
     },
     "futurePoints": [
-      { "title": "核心區價格", "desc": "東京及主要都市優質資產維持高位或緩漲" },
-      { "title": "供給節奏", "desc": "新建大型再開發放緩，改修・存量活用增加" },
-      { "title": "二線・老舊", "desc": "部分塔樓與老舊物件存在價格回調與出清風險" },
-      { "title": "政策與規制", "desc": "外國人購房全面嚴控機率低，敏感地帶監管或加強" }
+      {
+        "title": "核心區價格",
+        "desc": "東京及主要都市優質資產維持高位或緩漲"
+      },
+      {
+        "title": "供給節奏",
+        "desc": "新建大型再開發放緩，改修・存量活用增加"
+      },
+      {
+        "title": "二線・老舊",
+        "desc": "部分塔樓與老舊物件存在價格回調與出清風險"
+      },
+      {
+        "title": "政策與規制",
+        "desc": "外國人購房全面嚴控機率低，敏感地帶監管或加強"
+      }
     ],
     "insights": {
       "priceTitle": "交易·價格",
@@ -1667,19 +1701,19 @@
   },
   "footer": {
     "followUs": "關注我們",
-    "companyInfo": "深耕日本市場二十餘年，為個人投資者與企業客戶提供買賣中介、物業管理與出海落地等一站式服務，幫助資產穩健增值。",
-    "quickLinks": "站點導航",
+    "companyInfo": "紮根日本地產市場十餘年，為香港及海外買家與企業客戶提供買賣代理、物業放租管理及進駐日本一站式支援。",
+    "quickLinks": "網站導航",
     "services": "服務項目",
     "contactInfo": "聯絡方式",
-    "workingHours": "工作日 10:00-18:00",
+    "workingHours": "辦公時間 10:00-18:00",
     "address": {
       "line1": "東京都中央區日本橋人形町1-2-12",
       "line2": "Bourn Mark Ningyocho BLD. 2F",
       "mapQuery": "東京都中央區日本橋人形町1-2-12 Bourn Mark Ningyocho BLD. 2F"
     },
     "copyright": "© 2024 Bourn Mark Co., Ltd. 保留所有權利。",
-    "privacyPolicy": "隱私政策",
-    "mobileVersion": "移動版"
+    "privacyPolicy": "私隱政策",
+    "mobileVersion": "手機版"
   },
   "privacy": {
     "subtitle": "PRIVACY POLICY",
@@ -2398,15 +2432,69 @@
             "yieldNote": "表面收益率"
           },
           "portfolioRooms": [
-            { "num": "101", "floorKey": "floor1", "area": "16.47", "rent": "6", "status": "租賃中" },
-            { "num": "104", "floorKey": "floor1", "area": "16.47", "rent": "6.1", "status": "募集中" },
-            { "num": "106", "floorKey": "floor1", "area": "16.47", "rent": "6", "status": "租賃中" },
-            { "num": "107", "floorKey": "floor1", "area": "16.47", "rent": "6.1", "status": "租賃中" },
-            { "num": "202", "floorKey": "floor2", "area": "16.47", "rent": "5.9", "status": "租賃中" },
-            { "num": "208", "floorKey": "floor2", "area": "16.47", "rent": "6.2", "status": "租賃中" },
-            { "num": "210", "floorKey": "floor2", "area": "16.47", "rent": "6.1", "status": "租賃中" },
-            { "num": "307", "floorKey": "floor3", "area": "16.47", "rent": "6.2", "status": "租賃中" },
-            { "num": "311", "floorKey": "floor3", "area": "16.47", "rent": "6", "status": "租賃中" }
+            {
+              "num": "101",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6",
+              "status": "租賃中"
+            },
+            {
+              "num": "104",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "募集中"
+            },
+            {
+              "num": "106",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6",
+              "status": "租賃中"
+            },
+            {
+              "num": "107",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "租賃中"
+            },
+            {
+              "num": "202",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "5.9",
+              "status": "租賃中"
+            },
+            {
+              "num": "208",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "6.2",
+              "status": "租賃中"
+            },
+            {
+              "num": "210",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "租賃中"
+            },
+            {
+              "num": "307",
+              "floorKey": "floor3",
+              "area": "16.47",
+              "rent": "6.2",
+              "status": "租賃中"
+            },
+            {
+              "num": "311",
+              "floorKey": "floor3",
+              "area": "16.47",
+              "rent": "6",
+              "status": "租賃中"
+            }
           ]
         },
         "lm-nishihachioji-3-707": {
@@ -3277,9 +3365,9 @@
         },
         "klarheit-mishuku-ii": {
           "title": "クラールハイト三宿Ⅱ",
-          "description": "クラールハイト三宿Ⅱ，552.88㎡、整棟店舖・事務所。三軒茶屋站步行9分鐘，目前出租中，資料記載表面回報率3.8%。",
+          "description": "クラールハイト三宿Ⅱ，552.88㎡、整棟店舖・事務所。三軒茶屋站步行9分鐘，目前出租中，資料記載表面回報率4.0%。",
           "address": "東京都世田谷区池尻3-28-5",
-          "price": "10.06億日圓",
+          "price": "9.55億日圓",
           "priceLabel": "售價",
           "taxIncluded": "含稅",
           "area": "552.88㎡",
@@ -3365,7 +3453,7 @@
             ],
             [
               "表面回報率",
-              "3.8%"
+              "4.0%"
             ],
             [
               "設備・特色",
@@ -3826,10 +3914,22 @@
           "對接當地服務機構，提升落地效率與合規性"
         ],
         "highlights": [
-          { "label": "合作類型", "value": "戰略合作" },
-          { "label": "服務方向", "value": "日本落地支持" },
-          { "label": "關鍵能力", "value": "資源對接" },
-          { "label": "覆蓋範圍", "value": "中日雙向" }
+          {
+            "label": "合作類型",
+            "value": "戰略合作"
+          },
+          {
+            "label": "服務方向",
+            "value": "日本落地支持"
+          },
+          {
+            "label": "關鍵能力",
+            "value": "資源對接"
+          },
+          {
+            "label": "覆蓋範圍",
+            "value": "中日雙向"
+          }
         ]
       },
       "shibuya-luxury-apartment": {

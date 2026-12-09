@@ -1,15 +1,21 @@
 /**
- * 五语言首页路径 → LanguageContext 语种（无 React 依赖，供 Provider 与 localStorage 逻辑共用）
+ * 语言前缀路径（首页或带语言前缀的内页） → LanguageContext 语种
+ * 例：/jp、/jp/encyclopedia/... → 'ja'；/zh-tw/wuye → 'zh-TW'
  */
 export function getHomeLanguageFromPathname(pathname: string): string | null {
-  const raw = pathname.split('?')[0] || '/'
+  const raw = pathname.split('?')[0]?.split('#')[0] || '/'
   const p = raw === '/' ? '/' : raw.replace(/\/+$/, '') || '/'
-  const map: Record<string, string> = {
-    '/jp': 'ja',
-    '/en': 'en',
-    '/zh-cn': 'zh',
-    '/zh-tw': 'zh-TW',
-    '/zh-hk': 'zh-HK',
+  const prefixMap: Array<[string, string]> = [
+    ['/jp', 'ja'],
+    ['/en', 'en'],
+    ['/zh-cn', 'zh'],
+    ['/zh-tw', 'zh-TW'],
+    ['/zh-hk', 'zh-HK'],
+  ]
+  for (const [prefix, lang] of prefixMap) {
+    if (p === prefix || p.startsWith(`${prefix}/`)) {
+      return lang
+    }
   }
-  return map[p] ?? null
+  return null
 }

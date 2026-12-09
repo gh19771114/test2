@@ -5,9 +5,10 @@ import { ArrowLeft, BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { encyclopediaEntries } from '@/lib/knowledge'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function EncyclopediaListPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   
   // 获取翻译后的标签和标题的辅助函数
   const getEncyclopediaTitle = (slug: string, fallback: string) => {
@@ -42,7 +43,7 @@ export default function EncyclopediaListPage() {
         >
           <div className="container-custom">
             <Link
-              href="/"
+              href={localizePath('/', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -79,7 +80,7 @@ export default function EncyclopediaListPage() {
                     {groupedByTag[tag].map((entry) => (
                       <Link
                         key={entry.slug}
-                        href={`/encyclopedia/${entry.slug}`}
+                        href={localizePath(`/encyclopedia/${entry.slug}`, language)}
                           className="block rounded-xl bg-white/80 backdrop-blur-sm border border-gray-200 md:p-6 hover:shadow-lg hover:border-green-300 transition-all duration-200 group"
                           style={{ padding: '0.25rem' }}
                       >
@@ -104,7 +105,7 @@ export default function EncyclopediaListPage() {
             {/* 返回按钮 */}
             <div className="mt-12 pt-8 border-t border-gray-300">
               <Link
-                href="/"
+                href={localizePath('/', language)}
                 className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

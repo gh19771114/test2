@@ -233,18 +233,6 @@
       "reuters-mansion-dec2025": {
         "title": "Greater Tokyo new condo supply falls in December while prices keep climbing",
         "summary": "Reuters reports that in December 2025, the number of newly launched condominiums in the greater Tokyo area fell 6% year-on-year, marking the third consecutive monthly decline, while the average price per unit rose 15.5% and has increased for eight straight months. For full-year 2025, supply dropped to the lowest level since 1973, but average prices hit a record high—an典ical \"shrinking volume, rising prices\" pattern that creates a harsh environment for both owner-occupiers and investors."
-      }
-    },
-    "realEstate": {
-      "reuters-mansion-dec2025": {
-        "title": "New condo supply in Greater Tokyo falls in December while prices keep rising",
-        "summary": "According to the Real Estate Economic Institute, the number of newly launched condominiums in Greater Tokyo in December 2025 fell 6% year-on-year, marking the third straight monthly decline, while the average price per unit rose 15.5% and has now increased for eight consecutive months. For the full year, new condo supply dropped to the lowest level since 1973, yet average prices hit a record high—an典ical \"volume down, price up\" pattern that puts considerable pressure on both end-users and investors."
-      }
-    },
-    "realEstate": {
-      "reuters-mansion-dec2025": {
-        "title": "Greater Tokyo new condo supply falls in December while prices keep climbing",
-        "summary": "Reuters reports that in December 2025, the number of newly launched condominiums in the greater Tokyo area fell 6% year-on-year, marking the third consecutive monthly decline, while the average price per unit rose 15.5% and has increased for eight straight months. For full-year 2025, supply dropped to the lowest level since 1973, but average prices hit a record high—an典ical \"shrinking volume, rising prices\" pattern that creates a harsh environment for both owner-occupiers and investors."
       },
       "mainichi-condo-jan2026": {
         "title": "Central Tokyo average condo price up 15.8% in January",
@@ -277,7 +265,7 @@
         "content": "On January 7, 2026, the prestigious Japanese business magazine \"Saikai\" hosted the Reiwa 7th Annual \"Saikai Award\" and \"Business Leader Award\" ceremony at the Palace Hotel Tokyo. Our President Gui Xiaochuan was invited to attend the ceremony, joining Japan's business elites to witness the outstanding achievements of the award-winning business leaders and engage in in-depth discussions on new trends in Japanese industry development.\n\nAbout Saikai Magazine\nAs one of Japan's most influential comprehensive business magazines, \"Saikai\" has adhered to the core perspective that \"business management is about people\" since its founding in 1953 by Mikio Mitsuki. Through professional and in-depth business analysis and commentary, it has documented and promoted Japan's economic development. After more than 70 years of accumulation, it has become a recognized authoritative media benchmark in Japan's business community. The annual \"Saikai Award\" and \"Business Leader Award\" focus on economic figures who have made outstanding contributions to society and led Japan's economic growth globally, as well as business leaders with exceptional annual performance and innovative practices in areas such as talent development. The selection results are hailed as the \"annual barometer\" of Japan's economic field. President Gui Xiaochuan, who was invited to attend the ceremony, is a Chinese entrepreneur that \"Saikai\" has long followed and reported on. He has previously been featured in multiple special reports."
       },
       "real-estate-market": {
-        "title": "Japan Real Estate News (Last 3 Months · Land & Property Prices)"
+        "title": "Japan Real Estate News (Last 3 Months · Land & Price Impact)"
       },
       "president-lecture-meikai-university": {
         "title": "President Gui Xiaochuan Lectures at Meikai University",
@@ -290,9 +278,6 @@
       "2025-year-end-holiday-notice": {
         "title": "2025 Year-End Holiday Notice",
         "content": "Dear customers and partners:\n\nThank you for your continued support and trust in Bourn Mark.\n\nAccording to company arrangements, the 2025 year-end holiday schedule is as follows:\n\n【Holiday Period】\nWednesday, December 24, 2025 to Monday, January 6, 2026\n\n【Business Resumption】\nNormal business will resume from Tuesday, January 7, 2026\n\nDuring the holiday period, for urgent matters, please contact:\nEmergency hotline: 0120-559-989 (24 hours)\n\nWe apologize for any inconvenience caused. We wish you a Happy New Year and all the best!\n\nBourn Mark CO., LTD.\nDecember 20, 2025"
-      },
-      "real-estate-market": {
-        "title": "Japan Real Estate News (Last 3 Months · Land & Price Impact)"
       },
       "nikkei-tokyo-23-wards-overseas-mansion-35-2025": {
         "title": "Tokyo 23 Wards New-Build Condos: Overseas Acquisition 3.5%, Ministry to Monitor Price Impact",
@@ -399,7 +384,13 @@
       "desc": "Nationwide land prices up for multiple periods; central and surrounding areas rising",
       "yAxisNote": "Cumulative change vs 2024 H1 (%) · 0–30%",
       "footer": "Nationwide land prices up 8 periods in a row · ~28% over ~2 years vs 2024 H1",
-      "labels": ["2024 H1", "2024 H2", "2025 H1", "2025 H2", "2026 early"]
+      "labels": [
+        "2024 H1",
+        "2024 H2",
+        "2025 H1",
+        "2025 H2",
+        "2026 early"
+      ]
     },
     "marketHeat": {
       "title": "Market Heat & Risk",
@@ -408,23 +399,45 @@
       "risksTitle": "Main risks"
     },
     "opportunities": [
-      { "name": "Core-area demand for quality assets" },
-      { "name": "Foreign capital inflow appetite" }
+      {
+        "name": "Core-area demand for quality assets"
+      },
+      {
+        "name": "Foreign capital inflow appetite"
+      }
     ],
     "risks": [
-      { "name": "Construction cost pressure" },
-      { "name": "Redevelopment delays/cancellations" },
-      { "name": "Tower/speculation overheating concerns" }
+      {
+        "name": "Construction cost pressure"
+      },
+      {
+        "name": "Redevelopment delays/cancellations"
+      },
+      {
+        "name": "Tower/speculation overheating concerns"
+      }
     ],
     "funding": {
       "title": "Funding & Investor Mix",
       "desc": "Foreign capital inflow continues; bank real estate lending at high level"
     },
     "fundingSources": [
-      { "name": "Bank real estate lending", "desc": "9-year high" },
-      { "name": "Foreign capital / funds", "desc": "Japan buying continues" },
-      { "name": "J-REITs & institutions", "desc": "Stable allocation" },
-      { "name": "Individuals / other", "desc": "NISA, etc." }
+      {
+        "name": "Bank real estate lending",
+        "desc": "9-year high"
+      },
+      {
+        "name": "Foreign capital / funds",
+        "desc": "Japan buying continues"
+      },
+      {
+        "name": "J-REITs & institutions",
+        "desc": "Stable allocation"
+      },
+      {
+        "name": "Individuals / other",
+        "desc": "NISA, etc."
+      }
     ],
     "future": {
       "title": "1–3 year outlook",
@@ -433,10 +446,22 @@
       "trendNeutral": "Divergence"
     },
     "futurePoints": [
-      { "title": "Core-area prices", "desc": "Tokyo and major cities’ quality assets stay high or rise modestly" },
-      { "title": "Supply pace", "desc": "New large redevelopment slows; renovation & existing stock utilization increase" },
-      { "title": "Secondary & older", "desc": "Some towers and older units face price correction and clearance risk" },
-      { "title": "Policy & regulation", "desc": "Full foreign-buyer crackdown unlikely; tighter oversight in sensitive areas possible" }
+      {
+        "title": "Core-area prices",
+        "desc": "Tokyo and major cities’ quality assets stay high or rise modestly"
+      },
+      {
+        "title": "Supply pace",
+        "desc": "New large redevelopment slows; renovation & existing stock utilization increase"
+      },
+      {
+        "title": "Secondary & older",
+        "desc": "Some towers and older units face price correction and clearance risk"
+      },
+      {
+        "title": "Policy & regulation",
+        "desc": "Full foreign-buyer crackdown unlikely; tighter oversight in sensitive areas possible"
+      }
     ],
     "insights": {
       "priceTitle": "Trade · Price",
@@ -2436,15 +2461,69 @@
             "yieldNote": "Gross yield"
           },
           "portfolioRooms": [
-            { "num": "101", "floorKey": "floor1", "area": "16.47", "rent": "6", "status": "Rented" },
-            { "num": "104", "floorKey": "floor1", "area": "16.47", "rent": "6.1", "status": "Seeking tenants" },
-            { "num": "106", "floorKey": "floor1", "area": "16.47", "rent": "6", "status": "Rented" },
-            { "num": "107", "floorKey": "floor1", "area": "16.47", "rent": "6.1", "status": "Rented" },
-            { "num": "202", "floorKey": "floor2", "area": "16.47", "rent": "5.9", "status": "Rented" },
-            { "num": "208", "floorKey": "floor2", "area": "16.47", "rent": "6.2", "status": "Rented" },
-            { "num": "210", "floorKey": "floor2", "area": "16.47", "rent": "6.1", "status": "Rented" },
-            { "num": "307", "floorKey": "floor3", "area": "16.47", "rent": "6.2", "status": "Rented" },
-            { "num": "311", "floorKey": "floor3", "area": "16.47", "rent": "6", "status": "Rented" }
+            {
+              "num": "101",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6",
+              "status": "Rented"
+            },
+            {
+              "num": "104",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "Seeking tenants"
+            },
+            {
+              "num": "106",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6",
+              "status": "Rented"
+            },
+            {
+              "num": "107",
+              "floorKey": "floor1",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "Rented"
+            },
+            {
+              "num": "202",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "5.9",
+              "status": "Rented"
+            },
+            {
+              "num": "208",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "6.2",
+              "status": "Rented"
+            },
+            {
+              "num": "210",
+              "floorKey": "floor2",
+              "area": "16.47",
+              "rent": "6.1",
+              "status": "Rented"
+            },
+            {
+              "num": "307",
+              "floorKey": "floor3",
+              "area": "16.47",
+              "rent": "6.2",
+              "status": "Rented"
+            },
+            {
+              "num": "311",
+              "floorKey": "floor3",
+              "area": "16.47",
+              "rent": "6",
+              "status": "Rented"
+            }
           ]
         },
         "lm-nishihachioji-3-707": {
@@ -3315,9 +3394,9 @@
         },
         "klarheit-mishuku-ii": {
           "title": "クラールハイト三宿Ⅱ",
-          "description": "A tenanted Whole commercial building property with 552.88㎡ of total floor area, a 9-minute walk from Sangenjaya. The brochure states a gross yield of 3.8%.",
+          "description": "A tenanted Whole commercial building property with 552.88㎡ of total floor area, a 9-minute walk from Sangenjaya. The brochure states a gross yield of 4.0%.",
           "address": "東京都世田谷区池尻3-28-5",
-          "price": "JPY 1,006,000,000",
+          "price": "JPY 955,000,000",
           "priceLabel": "Sale price",
           "taxIncluded": "Tax included",
           "area": "552.88㎡",
@@ -3403,7 +3482,7 @@
             ],
             [
               "Gross yield",
-              "3.8%"
+              "4.0%"
             ],
             [
               "Features",
@@ -3864,10 +3943,22 @@
           "Coordinates local service providers to improve compliance and speed"
         ],
         "highlights": [
-          { "label": "Partnership", "value": "Strategic" },
-          { "label": "Focus", "value": "Japan market entry" },
-          { "label": "Strength", "value": "Resource matching" },
-          { "label": "Coverage", "value": "CN-JP" }
+          {
+            "label": "Partnership",
+            "value": "Strategic"
+          },
+          {
+            "label": "Focus",
+            "value": "Japan market entry"
+          },
+          {
+            "label": "Strength",
+            "value": "Resource matching"
+          },
+          {
+            "label": "Coverage",
+            "value": "CN-JP"
+          }
         ]
       },
       "shibuya-luxury-apartment": {

@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { NewsItem } from '@/lib/knowledge'
 import { getJapanRealEstateNewsById } from '@/data/japanRealEstateNews'
 import { languageToHomePath } from '@/lib/home-root-redirect'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function NewsDetailClient({ news }: { news: NewsItem }) {
   const { t, language } = useLanguage()
@@ -23,7 +24,7 @@ export default function NewsDetailClient({ news }: { news: NewsItem }) {
         <article className="min-h-screen">
           <section className="relative md:pt-28 md:pb-16 bg-gradient-to-br from-blue-50 to-white" style={{ paddingTop: '5rem', paddingBottom: '1rem' }}>
             <div className="container-custom" style={{ paddingTop: '1rem' }}>
-              <Link href="/news" className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors" style={{ marginBottom: '0.75rem' }}>
+              <Link href={localizePath('/news', language)} className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors" style={{ marginBottom: '0.75rem' }}>
                 <ArrowLeft className="w-4 h-4" />
                 <span>{t('news.backToNews')}</span>
               </Link>
@@ -60,7 +61,7 @@ export default function NewsDetailClient({ news }: { news: NewsItem }) {
                 </a>
               </div>
               <div className="md:mt-12 md:pt-8 border-t border-gray-200" style={{ marginTop: '1rem', paddingTop: '1rem' }}>
-                <Link href="/news" className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors">
+                <Link href={localizePath('/news', language)} className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors">
                   <ArrowLeft className="w-4 h-4" />
                   <span>{t('news.backToNews')}</span>
                 </Link>
@@ -147,7 +148,7 @@ export default function NewsDetailClient({ news }: { news: NewsItem }) {
         <section className="relative md:pt-28 md:pb-16 bg-gradient-to-br from-blue-50 to-white" style={{ paddingTop: '5rem', paddingBottom: '1rem' }}>
           <div className="container-custom" style={{ paddingTop: '1rem' }}>
             <Link
-              href="/news"
+              href={localizePath('/news', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors"
               style={{ marginBottom: '0.75rem' }}
             >
@@ -405,7 +406,7 @@ export default function NewsDetailClient({ news }: { news: NewsItem }) {
             {/* 返回按钮 */}
             <div className="md:mt-12 md:pt-8 border-t border-gray-400" style={{ marginTop: '1rem', paddingTop: '1rem' }}>
               <Link
-                href="/news"
+                href={localizePath('/news', language)}
                 className="inline-flex items-center gap-2 text-gray-200 hover:text-white transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

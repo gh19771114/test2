@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { activeManagedPropertyCards, getManagedPropertyTitle } from '@/lib/managedProperties'
 import RentNegotiationRing from '@/components/RentNegotiationRing'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function WuYePage() {
   const { t, tTitle, language, titleLocale } = useLanguage()
@@ -27,30 +28,30 @@ export default function WuYePage() {
   const regularServices = useMemo(() => [
     {
       title: t('wuye.services.regular.zulin'),
-      link: '/wuye/zulin',
+      link: localizePath('/wuye/zulin', language),
       icon: ClipboardCheck,
     },
     {
       title: t('wuye.services.regular.shouzhi'),
-      link: '/wuye/shouzhi',
+      link: localizePath('/wuye/shouzhi', language),
       icon: DollarSign,
     },
     {
       title: t('wuye.services.regular.xiushan'),
-      link: '/wuye/xiushan',
+      link: localizePath('/wuye/xiushan', language),
       icon: Wrench,
     },
     {
       title: t('wuye.services.regular.ruzhu'),
-      link: '/wuye/ruzhu',
+      link: localizePath('/wuye/ruzhu', language),
       icon: Users,
     },
     {
       title: t('wuye.services.regular.baoxian'),
-      link: '/wuye/baoxian',
+      link: localizePath('/wuye/baoxian', language),
       icon: Shield,
     },
-  ], [t])
+  ], [t, language])
 
   // 资产维护&增值服务动态图：根据视口自适应尺寸（避免移动端撑爆/桌面端过小）
   useEffect(() => {

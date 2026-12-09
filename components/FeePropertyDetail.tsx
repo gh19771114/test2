@@ -6,6 +6,7 @@ import { ArrowLeft, Building2, Clock, Train } from 'lucide-react'
 import PageLayout from '@/components/PageLayout'
 import MaimaiPhotosMap from '@/components/MaimaiPhotosMap'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 type Detail = {
   title: string
@@ -35,12 +36,12 @@ export default function FeePropertyDetail({ propertyId, imagePrefix, mapImage }:
   imagePrefix: string
   mapImage?: string
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const p = t(`maimai.propertyDetail.properties.${propertyId}`, { returnObjects: true }) as Detail
   const labels = t('maimai.propertyDetail.labels', { returnObjects: true }) as Record<string, string>
   const exterior = `/imgs/maimai/${imagePrefix}-exterior.jpg`
   const backLink = (
-    <Link href="/maimai" className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-4 py-2 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-slate-900">
+    <Link href={localizePath('/maimai', language)} className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-4 py-2 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-slate-900">
       <ArrowLeft className="h-4 w-4" />{t('maimai.propertyDetail.backToPrevious')}
     </Link>
   )

@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import EncyclopediaContent from '@/components/EncyclopediaContent'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function EncyclopediaDetailClient({ entry }: { entry: any }) {
   const { t, language } = useLanguage()
@@ -36,7 +37,7 @@ export default function EncyclopediaDetailClient({ entry }: { entry: any }) {
         >
           <div className="container-custom">
             <Link
-              href="/"
+              href={localizePath('/', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors"
               style={{ marginBottom: '0.75rem' }}
             >
@@ -68,7 +69,7 @@ export default function EncyclopediaDetailClient({ entry }: { entry: any }) {
             {/* 返回按钮 */}
             <div className="md:mt-12 md:pt-8 border-t border-gray-400" style={{ marginTop: '1rem', paddingTop: '1rem' }}>
               <Link
-                href="/"
+                href={localizePath('/', language)}
                 className="inline-flex items-center gap-2 text-gray-200 hover:text-white transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

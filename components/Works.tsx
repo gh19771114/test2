@@ -6,6 +6,7 @@ import { ExternalLink, Play } from 'lucide-react'
 import Image from 'next/image'
 import { useTContent } from '@/hooks/useTContent'
 import { caseIds, caseDates, caseImages } from '@/lib/casesData'
+import { localizePath } from '@/lib/locale-routing'
 
 const managedPropertyCaseIds = new Set([
   'abc-hall-management',
@@ -15,7 +16,7 @@ const managedPropertyCaseIds = new Set([
 ])
 
 const Works = () => {
-  const { t, tTitle } = useTContent()
+  const { t, tTitle, contentLanguage } = useTContent()
   const [visibleCount, setVisibleCount] = useState(6) // 首页默认展示6个案例
 
   // 首页“成功案例”与 /cases 页共享同一套多语言数据源与图片映射
@@ -46,7 +47,7 @@ const Works = () => {
       <div className="container-custom">
         <div className="text-center mb-16">
           <Link
-            href="/cases"
+            href={localizePath('/cases', contentLanguage)}
             className="text-3xl md:text-4xl font-bold text-white mb-4 hover:text-gray-200 transition-colors cursor-pointer inline-block"
             suppressHydrationWarning
           >
@@ -174,7 +175,7 @@ const Works = () => {
 
         <div className="text-center mt-16">
           <Link
-            href="/cases"
+            href={localizePath('/cases', contentLanguage)}
             className="btn-primary text-lg px-8 py-4 inline-flex items-center gap-2 hover:scale-105 transform transition-all duration-200"
             suppressHydrationWarning
           >

@@ -8,12 +8,13 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { useTContent } from '@/hooks/useTContent'
 import { languageToHomePath, isLocaleHomePath } from '@/lib/home-root-redirect'
 import { normalizePathname } from '@/lib/home-path-locale'
+import { localizePath } from '@/lib/locale-routing'
 
 const OFFICE_MAP_QUERY = '株式会社ボーンマーク 東京都中央区日本橋人形町1-2-12 Bourn Mark Ningyocho BLD. 2F'
 
 const Footer = () => {
   const { language } = useLanguage()
-  const { t } = useTContent()
+  const { t, contentLanguage } = useTContent()
   const pathname = usePathname()
   const [isDesktop, setIsDesktop] = useState(false)
 
@@ -167,17 +168,17 @@ const Footer = () => {
   const quickLinks = useMemo(() => [
     { name: t('navigation.business'), href: `${homePath}#services` },
     { name: t('navigation.cases'), href: `${homePath}#works` },
-    { name: t('navigation.company'), href: '/company/overview' },
-    { name: t('navigation.customerServiceSub.tenant'), href: '/tenant' },
+    { name: t('navigation.company'), href: localizePath('/company/overview', contentLanguage) },
+    { name: t('navigation.customerServiceSub.tenant'), href: localizePath('/tenant', contentLanguage) },
     { name: t('navigation.contact'), href: `${homePath}#contact` },
-  ], [t, homePath])
+  ], [t, homePath, contentLanguage])
 
   const services = useMemo(() => [
-    { name: t('navigation.maimai'), href: '/maimai' },
-    { name: t('navigation.wuye'), href: '/wuye' },
-    { name: t('navigation.touzi'), href: '/touzi' },
-    { name: t('navigation.qichu'), href: '/qichu' }
-  ], [t])
+    { name: t('navigation.maimai'), href: localizePath('/maimai', contentLanguage) },
+    { name: t('navigation.wuye'), href: localizePath('/wuye', contentLanguage) },
+    { name: t('navigation.touzi'), href: localizePath('/touzi', contentLanguage) },
+    { name: t('navigation.qichu'), href: localizePath('/qichu', contentLanguage) }
+  ], [t, contentLanguage])
 
   return (
     <footer className="bg-navy-900 text-white relative z-[9999]">
@@ -295,7 +296,7 @@ const Footer = () => {
               <a href="/customer-harassment" lang="ja" className="text-gray-400 hover:text-white transition-colors duration-200">
                 カスタマーハラスメントに対する基本方針
               </a>
-              <a href="/privacy" className="text-gray-400 hover:text-white transition-colors duration-200">
+              <a href={localizePath('/privacy', contentLanguage)} className="text-gray-400 hover:text-white transition-colors duration-200">
                 {t('footer.privacyPolicy')}
               </a>
               {/* 切换到移动版按钮 - 仅在桌面端显示 */}

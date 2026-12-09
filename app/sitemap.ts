@@ -4,13 +4,15 @@ import { headers } from 'next/headers'
 import { encyclopediaEntries, latestNews } from '@/lib/knowledge'
 import { caseDates, caseIds } from '@/lib/casesData'
 import { maimaiAllPropertyCards } from '@/app/maimai/propertiesData'
+import { LOCALE_ROUTE_TABLE, normalizeRoutePath } from '@/lib/locale-routing'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
 
+/** 固定基准日期（对应 2026-12-08 最新发布版本），避免每次抓取都输出动态 new Date() */
+const STATIC_CONTENT_LASTMOD = new Date(Date.UTC(2026, 11, 8))
+
 async function getBaseUrl() {
-  // Prefer runtime request host so custom domains work
-  // even when env vars are missing/mis-scoped on Vercel.
   try {
     const h = await headers()
     const host = h.get('x-forwarded-host') || h.get('host')
@@ -24,15 +26,13 @@ async function getBaseUrl() {
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-    'http://localhost:3000'
+    'https://bournmark.com'
 
   return raw.replace(/\/+$/, '')
 }
 
 function parseLooseDate(input: string | undefined): Date | undefined {
   if (!input) return undefined
-
-  // Accept: YYYY-MM-DD, YYYY/MM/DD, YYYY/MM, YYYY/MM/DD...
   const normalized = input.trim().replace(/\//g, '-')
   const parts = normalized.split('-').filter(Boolean)
   if (parts.length === 0) return undefined
@@ -49,100 +49,156 @@ function parseLooseDate(input: string | undefined): Date | undefined {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = await getBaseUrl()
-  const now = new Date()
 
   const items: MetadataRoute.Sitemap = []
   const seen = new Set<string>()
 
-  const addUrl = (
+  const buildAlternates = (innerPath: string, allowedLanguages?: string[]) => {
+    const clean = normalizeRoutePath(innerPath)
+    const suffix = clean === '/' ? '' : clean
+    const locales = allowedLanguages?.length
+      ? LOCALE_ROUTE_TABLE.filter((loc) => allowedLanguages.includes(loc.language))
+      : LOCALE_ROUTE_TABLE
+
+    const languages: Record<string, string> = {}
+    for (const loc of locales) {
+      languages[loc.hreflang] = `${baseUrl}${loc.prefix}${suffix}`
+    }
+    if (!allowedLanguages?.length || allowedLanguages.includes('ja')) {
+      languages['x-default'] = `${baseUrl}/jp${suffix}`
+    }
+    return { languages }
+  }
+
+  const addSingleUrl = (
     path: string,
-    opts?: Omit<MetadataRoute.Sitemap[number], 'url'> & { lastModified?: Date }
+    opts?: {
+      lastModified?: Date
+      changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency']
+      priority?: number
+    }
   ) => {
     const url = new URL(path, baseUrl).toString()
     if (seen.has(url)) return
     seen.add(url)
-
     items.push({
       url,
-      lastModified: opts?.lastModified || now,
+      lastModified: opts?.lastModified || STATIC_CONTENT_LASTMOD,
       changeFrequency: opts?.changeFrequency,
       priority: opts?.priority,
     })
   }
 
-  // 首页：五语言固定 URL（可索引）；根 `/` 为分流入口，一并列出便于 x-default
-  addUrl('/', { changeFrequency: 'weekly', priority: 0.9 })
-  addUrl('/jp', { changeFrequency: 'weekly', priority: 1 })
-  addUrl('/en', { changeFrequency: 'weekly', priority: 1 })
-  addUrl('/zh-cn', { changeFrequency: 'weekly', priority: 1 })
-  addUrl('/zh-tw', { changeFrequency: 'weekly', priority: 1 })
-  addUrl('/zh-hk', { changeFrequency: 'weekly', priority: 1 })
+  /**
+   * 为每一个可索引内容路径输出对应语种的前缀 URL（/jp、/en、/zh-cn、/zh-tw、/zh-hk），
+   * 并附带多语言 alternates（若条目限定 displayLocales 如仅日文公告，则仅输出对应语种）。
+   */
+  const addMultilingualRoute = (
+    innerPath: string,
+    opts?: {
+      lastModified?: Date
+      changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency']
+      priority?: number
+      allowedLanguages?: string[]
+    }
+  ) => {
+    const clean = normalizeRoutePath(innerPath)
+    const suffix = clean === '/' ? '' : clean
+    const locales = opts?.allowedLanguages?.length
+      ? LOCALE_ROUTE_TABLE.filter((loc) => opts.allowedLanguages!.includes(loc.language))
+      : LOCALE_ROUTE_TABLE
+    const alternates = locales.length > 1 ? buildAlternates(clean, opts?.allowedLanguages) : undefined
+    const lastModified = opts?.lastModified || STATIC_CONTENT_LASTMOD
 
-  // Core pages
-  addUrl('/cases', { changeFrequency: 'weekly', priority: 0.8 })
-  addUrl('/news', { changeFrequency: 'daily', priority: 0.8 })
-  addUrl('/encyclopedia', { changeFrequency: 'weekly', priority: 0.8 })
-  addUrl('/maimai', { changeFrequency: 'weekly', priority: 0.8 })
-  addUrl('/qichu', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/touzi', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/zengzhi', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/zulin', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/xiushan', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/shouzhi', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/ruzhu', { changeFrequency: 'monthly', priority: 0.7 })
-  addUrl('/wuye/baoxian', { changeFrequency: 'monthly', priority: 0.7 })
+    for (const loc of locales) {
+      const url = `${baseUrl}${loc.prefix}${suffix}`
+      if (seen.has(url)) continue
+      seen.add(url)
 
-  addUrl('/company/overview', { changeFrequency: 'monthly', priority: 0.6 })
-  addUrl('/company/history', { changeFrequency: 'monthly', priority: 0.6 })
-  addUrl('/company/ceo', { changeFrequency: 'yearly', priority: 0.5 })
-  addUrl('/company/philosophy', { changeFrequency: 'yearly', priority: 0.5 })
-  addUrl('/company/sns', { changeFrequency: 'yearly', priority: 0.4 })
-  addUrl('/careers', { changeFrequency: 'weekly', priority: 0.6 })
-  addUrl('/privacy', { changeFrequency: 'yearly', priority: 0.2 })
-  addUrl('/customer-harassment', { changeFrequency: 'yearly', priority: 0.2 })
+      items.push({
+        url,
+        lastModified,
+        changeFrequency: opts?.changeFrequency,
+        priority: opts?.priority,
+        ...(alternates ? { alternates } : {}),
+      })
+    }
+  }
 
-  // Tenant pages (kept low priority; excludes preview)
-  addUrl('/tenant', { changeFrequency: 'monthly', priority: 0.2 })
-  addUrl('/tenant/kaiyaku', { changeFrequency: 'monthly', priority: 0.2 })
+  // 1. 五语言首页（不将 307 重定向的根路径 / 列入 sitemap）
+  addMultilingualRoute('/', { changeFrequency: 'weekly', priority: 1 })
 
-  // Dynamic: News
+  // 2. 核心业务与公司页面
+  addMultilingualRoute('/encyclopedia', { changeFrequency: 'weekly', priority: 0.9 })
+  addMultilingualRoute('/maimai', { changeFrequency: 'weekly', priority: 0.9 })
+  addMultilingualRoute('/wuye', { changeFrequency: 'monthly', priority: 0.85 })
+  addMultilingualRoute('/cases', { changeFrequency: 'weekly', priority: 0.8 })
+  addMultilingualRoute('/news', { changeFrequency: 'daily', priority: 0.8 })
+  addMultilingualRoute('/qichu', { changeFrequency: 'monthly', priority: 0.75 })
+  addMultilingualRoute('/touzi', { changeFrequency: 'monthly', priority: 0.7 })
+
+  addMultilingualRoute('/wuye/zengzhi', { changeFrequency: 'monthly', priority: 0.75 })
+  addMultilingualRoute('/wuye/zulin', { changeFrequency: 'monthly', priority: 0.75 })
+  addMultilingualRoute('/wuye/xiushan', { changeFrequency: 'monthly', priority: 0.75 })
+  addMultilingualRoute('/wuye/shouzhi', { changeFrequency: 'monthly', priority: 0.75 })
+  addMultilingualRoute('/wuye/ruzhu', { changeFrequency: 'monthly', priority: 0.7 })
+  addMultilingualRoute('/wuye/baoxian', { changeFrequency: 'monthly', priority: 0.7 })
+
+  addMultilingualRoute('/company/overview', { changeFrequency: 'monthly', priority: 0.65 })
+  addMultilingualRoute('/company/history', { changeFrequency: 'monthly', priority: 0.6 })
+  addMultilingualRoute('/company/ceo', { changeFrequency: 'yearly', priority: 0.55 })
+  addMultilingualRoute('/company/philosophy', { changeFrequency: 'yearly', priority: 0.55 })
+  addMultilingualRoute('/company/sns', { changeFrequency: 'yearly', priority: 0.45 })
+  addMultilingualRoute('/careers', { changeFrequency: 'weekly', priority: 0.6 })
+  addMultilingualRoute('/privacy', { changeFrequency: 'yearly', priority: 0.2 })
+  addMultilingualRoute('/tenant', { changeFrequency: 'monthly', priority: 0.25 })
+  addMultilingualRoute('/tenant/kaiyaku', { changeFrequency: 'monthly', priority: 0.25 })
+
+  // 日文专属法定方针页：保持单一规范 URL
+  addSingleUrl('/customer-harassment', {
+    lastModified: new Date(Date.UTC(2026, 9, 23)),
+    changeFrequency: 'yearly',
+    priority: 0.25,
+  })
+
+  // 3. 日本房产投资百科（高 SEO 价值长尾文章）
+  for (const e of encyclopediaEntries) {
+    addMultilingualRoute(`/encyclopedia/${e.slug}`, {
+      lastModified: STATIC_CONTENT_LASTMOD,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })
+  }
+
+  // 4. 最新资讯与公告（跳过外链/重定向跳转项如 customer-harassment；仅日文公告只列 /jp）
   for (const n of latestNews) {
     if (n.href) continue
-    addUrl(`/news/${n.slug}`, {
-      lastModified: parseLooseDate(n.date) || now,
+    addMultilingualRoute(`/news/${n.slug}`, {
+      lastModified: parseLooseDate(n.date) || STATIC_CONTENT_LASTMOD,
       changeFrequency: 'yearly',
-      priority: 0.55,
+      priority: 0.65,
+      allowedLanguages: n.displayLocales,
     })
   }
 
-  // Dynamic: Encyclopedia
-  for (const e of encyclopediaEntries) {
-    addUrl(`/encyclopedia/${e.slug}`, {
-      changeFrequency: 'yearly',
-      priority: 0.55,
-    })
-  }
-
-  // Dynamic: Success cases
+  // 5. 成功案例
   for (const id of caseIds) {
-    // WPS：删除子页面，不输出到 sitemap
     if (id === 'kingsoft-wps-japan') continue
-    addUrl(`/cases/${id}`, {
-      lastModified: parseLooseDate(caseDates[id]) || now,
+    addMultilingualRoute(`/cases/${id}`, {
+      lastModified: parseLooseDate(caseDates[id]) || STATIC_CONTENT_LASTMOD,
       changeFrequency: 'yearly',
-      priority: 0.55,
+      priority: 0.6,
     })
   }
 
-  // Dynamic: Maimai property detail pages
+  // 6. 全部 19 套在售物件详情页
   for (const p of maimaiAllPropertyCards) {
-    addUrl(p.href, {
+    addMultilingualRoute(p.href, {
+      lastModified: STATIC_CONTENT_LASTMOD,
       changeFrequency: 'weekly',
-      priority: 0.6,
+      priority: 0.7,
     })
   }
 
   return items
 }
-

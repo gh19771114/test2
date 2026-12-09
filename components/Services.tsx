@@ -6,6 +6,7 @@ import { useRef, useMemo, useState, useEffect } from 'react'
 import { Building2, ClipboardCheck, Globe2, TrendingUp, Rocket } from 'lucide-react'
 import Link from 'next/link'
 import { useTContent } from '@/hooks/useTContent'
+import { localizePath } from '@/lib/locale-routing'
 
 const Services = () => {
   const { t, tTitle, contentLanguage: language } = useTContent()
@@ -738,7 +739,7 @@ const Services = () => {
                 } : {}}
               >
                 <div className="w-full max-w-[600px]">
-                  <Link href={activeService.link} className="block">
+                  <Link href={localizePath(activeService.link, language)} className="block">
                     <div
                       className="rounded-xl p-6 bg-gradient-to-br from-gray-50 to-white shadow-2xl border-l-4 cursor-pointer hover:shadow-3xl transition-shadow duration-300"
                       style={{ borderLeftColor: activeService.color }}
@@ -880,7 +881,7 @@ const Services = () => {
                       }}
                       onMouseLeave={() => setHoveredService(null)}
                     >
-                      <Link href={service.link} className="block pointer-events-auto h-full">
+                      <Link href={localizePath(service.link, language)} className="block pointer-events-auto h-full">
                         <div
                           className="rounded-xl p-5 bg-gradient-to-br from-gray-50 to-white shadow-2xl border-l-4 cursor-pointer hover:shadow-3xl transition-shadow duration-300 h-full flex flex-col"
                           style={{ borderLeftColor: service.color, minHeight: '288px' }} // 高瘦的长方形（90%）
@@ -973,7 +974,7 @@ const Services = () => {
                     {shouldRenderPieChart ? (
                       // 桌面端使用a标签，确保在所有浏览器和系统上都能正常工作
                       <a 
-                        href={service.link}
+                        href={localizePath(service.link, language)}
                         onClick={(e) => {
                           // 确保点击事件能正确触发
                           e.stopPropagation()

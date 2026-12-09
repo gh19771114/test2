@@ -140,7 +140,7 @@ export const maimaiPropertiesWithFee: MaimaiPropertyCard[] = [
     titleKey: 'maimai.properties.buildings.klarheitMishukuIi',
     locationKey: 'maimai.properties.locations.klarheitMishukuIi',
     typeKey: 'maimai.properties.types.commercialBuilding',
-    price: '10.06亿日元',
+    price: '9.55亿日元',
     priceFormat: 'oku',
     area: '552.88㎡',
     type: '一棟店舗・事務所',

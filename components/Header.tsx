@@ -9,7 +9,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useLanguage, type Language } from '@/contexts/LanguageContext'
 import { useTContent } from '@/hooks/useTContent'
 import { languageToHomePath, isLocaleHomePath } from '@/lib/home-root-redirect'
-import { normalizePathname, getHomePathLocale } from '@/lib/home-path-locale'
+import { normalizePathname } from '@/lib/home-path-locale'
+import { localizePath, switchLocaleInPath } from '@/lib/locale-routing'
 
 // 使用 Unicode 转义序列确保在所有系统上都能正确显示
 const languages = [
@@ -38,30 +39,19 @@ const Header = ({ topOffset }: { topOffset?: string }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLanguageOpen, setIsLanguageOpen] = useState(false)
   const { language, setLanguage } = useLanguage()
-  const { t } = useTContent()
+  const { t, contentLanguage } = useTContent()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null)
   const [expandedMobileChild, setExpandedMobileChild] = useState<string | null>(null)
   const [hoveredChild, setHoveredChild] = useState<string | null>(null)
-  const [isMounted, setIsMounted] = useState(false)
-  
-  // 组件挂载后标记为已挂载
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-  
-  // 根据当前语言找到对应的language对象
-  // 在客户端挂载前，始终使用中文，避免 hydration 不匹配
+
+  // 根据当前有效语种匹配语言选项（SSR 已由 RootLayout 注入精确 initialLocale，首帧即一致）
   const selectedLanguage = languages.find(lang => {
-    if (!isMounted) {
-      // 服务器端和客户端首次渲染时，都使用中文
-      return lang.code === 'zh-CN'
-    }
-    if (language === 'zh') return lang.code === 'zh-CN'
-    if (language === 'zh-TW') return lang.code === 'zh-TW'
-    if (language === 'zh-HK') return lang.code === 'zh-HK'
-    if (language === 'ja') return lang.code === 'ja-JP'
-    if (language === 'en') return lang.code === 'en'
+    if (contentLanguage === 'zh') return lang.code === 'zh-CN'
+    if (contentLanguage === 'zh-TW') return lang.code === 'zh-TW'
+    if (contentLanguage === 'zh-HK') return lang.code === 'zh-HK'
+    if (contentLanguage === 'ja') return lang.code === 'ja-JP'
+    if (contentLanguage === 'en') return lang.code === 'en'
     return lang.code === 'zh-CN'
   }) || languages[0]
 
@@ -155,11 +145,15 @@ const Header = ({ topOffset }: { topOffset?: string }) => {
     setLanguage(langCode)
     setIsLanguageOpen(false)
 
-    // 在五语言首页上：文案与 SEO 绑定 URL，仅 setLanguage 不会刷新界面 → 跳到对应语种首页
-    if (pathname && isLocaleHomePath(pathname)) {
-      const currentHome = getHomePathLocale(pathname)
-      if (currentHome && currentHome.language !== langCode) {
-        router.push(languageToHomePath(langCode))
+    // 在任意页面切换语言时，同步跳转到目标语言前缀 URL 并刷新 RootLayout 元数据
+    if (pathname) {
+      const nextUrl = switchLocaleInPath(pathname, langCode)
+      if (nextUrl !== normalizePathname(pathname)) {
+        if (typeof window !== 'undefined') {
+          window.location.assign(nextUrl)
+        } else {
+          router.push(nextUrl)
+        }
       }
     }
   }
@@ -179,70 +173,73 @@ const Header = ({ topOffset }: { topOffset?: string }) => {
     }
   }
 
-  const navigation: NavItem[] = useMemo(() => [
-    {
-      key: 'business',
-      name: t('navigation.business'),
-      children: [
-        {
-          name: t('navigation.maimai'),
-          href: '/maimai',
-          subChildren: [
-            { name: t('navigation.maimaiSub.sales'), href: '/maimai' },
-            { name: t('navigation.maimaiSub.process'), href: '/maimai#process' },
-            { name: t('navigation.maimaiSub.fees'), href: '/maimai#fees' },
-            { name: t('navigation.maimaiSub.tools'), href: '/maimai#tools' },
-          ],
-        },
-        {
-          name: t('navigation.wuye'),
-          href: '/wuye',
-          subChildren: [
-            { name: t('navigation.wuyeSub.zulin'), href: '/wuye/zulin' },
-            { name: t('navigation.wuyeSub.shouzhi'), href: '/wuye/shouzhi' },
-            { name: t('navigation.wuyeSub.xiushan'), href: '/wuye/xiushan' },
-            { name: t('navigation.wuyeSub.zengzhi'), href: '/wuye/zengzhi' },
-            { name: t('navigation.wuyeSub.ruzhu'), href: '/wuye/ruzhu' },
-            { name: t('navigation.wuyeSub.baoxian'), href: '/wuye/baoxian' },
-          ],
-        },
-        {
-          name: t('navigation.qichu'),
-          href: '/qichu',
-          subChildren: [
-            { name: t('navigation.qichuSub.intro'), href: '/qichu' },
-            { name: t('navigation.qichuSub.services'), href: '/qichu#services' },
-            { name: t('navigation.qichuSub.partners'), href: '/qichu#partners' },
-            { name: t('navigation.qichuSub.cases'), href: '/qichu#cases' },
-          ],
-        },
-        { name: t('navigation.touzi'), href: '/touzi' },
-      ],
-    },
-    { key: 'cases', name: t('navigation.cases'), href: '/cases' },
-    {
-      key: 'company',
-      name: t('navigation.company'),
-      children: [
-        { name: t('navigation.companySub.overview'), href: '/company/overview' },
-        { name: t('navigation.companySub.history'), href: '/company/history' },
-        { name: t('navigation.companySub.philosophy'), href: '/company/philosophy' },
-        { name: t('navigation.companySub.ceo'), href: '/company/ceo' },
-        { name: t('navigation.companySub.sns'), href: '/company/sns' },
-      ],
-    },
-    { key: 'careers', name: t('navigation.careers'), href: '/careers' },
-    {
-      key: 'customerService',
-      name: t('navigation.customerService'),
-      children: [
-        { name: t('navigation.customerServiceSub.owner'), href: 'https://owners.c-estate.com/service/login/login.asp', external: true },
-        { name: t('navigation.customerServiceSub.tenant'), href: '/tenant' },
-        { name: t('navigation.customerServiceSub.agency'), href: '/broker' },
-      ],
-    },
-    { key: 'contact', name: t('navigation.contact'), href: `${homePath}#contact` },
-  ], [t, homePath])
+  const navigation: NavItem[] = useMemo(() => {
+    const lp = (href: string) => localizePath(href, contentLanguage)
+    return [
+      {
+        key: 'business',
+        name: t('navigation.business'),
+        children: [
+          {
+            name: t('navigation.maimai'),
+            href: lp('/maimai'),
+            subChildren: [
+              { name: t('navigation.maimaiSub.sales'), href: lp('/maimai') },
+              { name: t('navigation.maimaiSub.process'), href: lp('/maimai#process') },
+              { name: t('navigation.maimaiSub.fees'), href: lp('/maimai#fees') },
+              { name: t('navigation.maimaiSub.tools'), href: lp('/maimai#tools') },
+            ],
+          },
+          {
+            name: t('navigation.wuye'),
+            href: lp('/wuye'),
+            subChildren: [
+              { name: t('navigation.wuyeSub.zulin'), href: lp('/wuye/zulin') },
+              { name: t('navigation.wuyeSub.shouzhi'), href: lp('/wuye/shouzhi') },
+              { name: t('navigation.wuyeSub.xiushan'), href: lp('/wuye/xiushan') },
+              { name: t('navigation.wuyeSub.zengzhi'), href: lp('/wuye/zengzhi') },
+              { name: t('navigation.wuyeSub.ruzhu'), href: lp('/wuye/ruzhu') },
+              { name: t('navigation.wuyeSub.baoxian'), href: lp('/wuye/baoxian') },
+            ],
+          },
+          {
+            name: t('navigation.qichu'),
+            href: lp('/qichu'),
+            subChildren: [
+              { name: t('navigation.qichuSub.intro'), href: lp('/qichu') },
+              { name: t('navigation.qichuSub.services'), href: lp('/qichu#services') },
+              { name: t('navigation.qichuSub.partners'), href: lp('/qichu#partners') },
+              { name: t('navigation.qichuSub.cases'), href: lp('/qichu#cases') },
+            ],
+          },
+          { name: t('navigation.touzi'), href: lp('/touzi') },
+        ],
+      },
+      { key: 'cases', name: t('navigation.cases'), href: lp('/cases') },
+      {
+        key: 'company',
+        name: t('navigation.company'),
+        children: [
+          { name: t('navigation.companySub.overview'), href: lp('/company/overview') },
+          { name: t('navigation.companySub.history'), href: lp('/company/history') },
+          { name: t('navigation.companySub.philosophy'), href: lp('/company/philosophy') },
+          { name: t('navigation.companySub.ceo'), href: lp('/company/ceo') },
+          { name: t('navigation.companySub.sns'), href: lp('/company/sns') },
+        ],
+      },
+      { key: 'careers', name: t('navigation.careers'), href: lp('/careers') },
+      {
+        key: 'customerService',
+        name: t('navigation.customerService'),
+        children: [
+          { name: t('navigation.customerServiceSub.owner'), href: 'https://owners.c-estate.com/service/login/login.asp', external: true },
+          { name: t('navigation.customerServiceSub.tenant'), href: lp('/tenant') },
+          { name: t('navigation.customerServiceSub.agency'), href: lp('/broker') },
+        ],
+      },
+      { key: 'contact', name: t('navigation.contact'), href: `${homePath}#contact` },
+    ]
+  }, [t, homePath, contentLanguage])
 
   return (
     <motion.header

@@ -5,10 +5,12 @@ import localFont from 'next/font/local'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData'
 import { PerformanceMeasureGuard } from '@/components/PerformanceMeasureGuard'
-import { SITE_URL } from '@/lib/i18n-home-seo'
-import { getHomePathLocale } from '@/lib/home-path-locale'
+import { SITE_URL, buildHomeMetadata } from '@/lib/i18n-home-seo'
+import { parseLocalePath, getLocaleInfoByLanguage } from '@/lib/locale-routing'
+import { buildInnerPageMetadata, getLocalizedOrganizationDescription } from '@/lib/page-seo'
+import type { AppLanguage } from '@/lib/locale-translations'
 
-type SiteLocale = 'zh' | 'zh-TW' | 'zh-HK' | 'ja' | 'en'
+type SiteLocale = AppLanguage
 
 function getLocaleFromAcceptLanguage(acceptLanguage: string): SiteLocale {
   const t = acceptLanguage.trim()
@@ -26,9 +28,7 @@ function getLocaleFromAcceptLanguage(acceptLanguage: string): SiteLocale {
 const COOKIE_LOCALE = 'NEXT_LOCALE'
 const VALID_LOCALES: SiteLocale[] = ['zh', 'zh-TW', 'zh-HK', 'ja', 'en']
 
-/** 内页等非「五语言首页」路径：沿用 cookie / Accept-Language（与改造前一致） */
-async function getInitialLocale(): Promise<SiteLocale> {
-  const headersList = await headers()
+function resolveFallbackLocale(headersList: Headers): SiteLocale {
   const cookie = headersList.get('cookie') || ''
   const match = cookie.match(new RegExp(`${COOKIE_LOCALE}=([^;]+)`))
   const fromCookie = match?.[1]?.trim()
@@ -37,6 +37,18 @@ async function getInitialLocale(): Promise<SiteLocale> {
   }
   const acceptLanguage = headersList.get('accept-language') || ''
   return getLocaleFromAcceptLanguage(acceptLanguage)
+}
+
+async function resolveRequestLocale() {
+  const headersList = await headers()
+  const pathname = headersList.get('x-pathname') || '/'
+  const parsed = parseLocalePath(pathname)
+  const locale: SiteLocale =
+    parsed.innerPath === '/customer-harassment'
+      ? 'ja'
+      : parsed.language ?? resolveFallbackLocale(headersList)
+  const localeInfo = getLocaleInfoByLanguage(locale)
+  return { pathname, parsed, locale, localeInfo }
 }
 
 const notoSansSc = localFont({
@@ -72,98 +84,94 @@ const OPENING_HOURS_SPEC = {
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': ORGANIZATION_ID,
-  name: 'Bourn Mark',
-  legalName: '株式会社ボーンマーク',
-  alternateName: ['株式会社ボーンマーク', '川雨流痕', 'Bournmrak', 'Bourn mark'],
-  url: SITE_URL,
-  description: '日本不动产管理公司',
-  logo: `${SITE_URL}/imgs/logo-icon.png`,
-  image: `${SITE_URL}/imgs/logo-icon.png`,
-  telephone: COMPANY_PHONE,
-  faxNumber: COMPANY_FAX,
-  email: COMPANY_EMAIL,
-  address: organizationAddress,
-  openingHoursSpecification: OPENING_HOURS_SPEC,
-  contactPoint: {
-    '@type': 'ContactPoint',
+function buildStructuredData(locale: SiteLocale) {
+  const desc = getLocalizedOrganizationDescription(locale)
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'Bourn Mark',
+    legalName: '株式会社ボーンマーク',
+    alternateName: ['株式会社ボーンマーク', '川雨流痕', 'Bourn Mark'],
+    url: SITE_URL,
+    description: desc,
+    logo: `${SITE_URL}/imgs/logo-icon.png`,
+    image: `${SITE_URL}/imgs/logo-icon.png`,
     telephone: COMPANY_PHONE,
+    faxNumber: COMPANY_FAX,
     email: COMPANY_EMAIL,
-    contactType: 'customer service',
-    areaServed: 'JP',
-    availableLanguage: ['Japanese', 'Chinese', 'English'],
-    hoursAvailable: OPENING_HOURS_SPEC,
-  },
-  sameAs: ['https://www.facebook.com/bournmarkjapan/', 'https://www.youtube.com/@bournmark'],
-} as const
-
-const localBusinessJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'RealEstateAgent',
-  name: 'Bourn Mark',
-  legalName: '株式会社ボーンマーク',
-  url: SITE_URL,
-  description: '日本不动产管理公司',
-  telephone: COMPANY_PHONE,
-  faxNumber: COMPANY_FAX,
-  email: COMPANY_EMAIL,
-  address: organizationAddress,
-  openingHoursSpecification: OPENING_HOURS_SPEC,
-  logo: `${SITE_URL}/imgs/logo-icon.png`,
-  image: `${SITE_URL}/imgs/logo-icon.png`,
-} as const
-
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: '株式会社ボーンマーク Bourn Mark',
-  alternateName: ['Bourn Mark', '川雨流痕'],
-  url: SITE_URL,
-  description: '日本不动产管理公司',
-  publisher: { '@id': `${SITE_URL}/#organization` },
-  inLanguage: ['ja', 'zh-Hans', 'zh-Hant', 'en'],
-} as const
-
-/**
- * 全站内页默认 SEO（非首页五 URL）。首页 title/description/canonical/hreflang 由各语言 page.tsx 固定输出。
- */
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: '株式会社ボーンマーク Bourn Mark',
-    template: '%s | 株式会社ボーンマーク Bourn Mark',
-  },
-  description:
-    '株式会社ボーンマーク（Bourn Mark）。日本の不動産売買仲介・投資用不動産の管理。川雨流痕。',
-  authors: [{ name: '株式会社ボーンマーク Bourn Mark' }],
-  icons: {
-    icon: '/imgs/logo-icon.png',
-    shortcut: '/imgs/logo-icon.png',
-    apple: '/imgs/logo-icon.png',
-  },
-  openGraph: {
-    type: 'website',
-    siteName: '株式会社ボーンマーク Bourn Mark',
-    images: [
-      {
-        url: '/imgs/og-share.png',
-        width: 1200,
-        height: 630,
-        alt: '株式会社ボーンマーク Bourn Mark',
-      },
+    address: organizationAddress,
+    openingHoursSpecification: OPENING_HOURS_SPEC,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: COMPANY_PHONE,
+      email: COMPANY_EMAIL,
+      contactType: 'customer service',
+      areaServed: ['JP', 'TW', 'HK', 'CN'],
+      availableLanguage: ['Japanese', 'Chinese', 'English'],
+      hoursAvailable: OPENING_HOURS_SPEC,
+    },
+    sameAs: [
+      'https://www.facebook.com/bournmarkjapan/',
+      'https://www.youtube.com/@bournmark',
+      'https://line.me/ti/p/ErxgTcaKMx',
     ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/imgs/og-share.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  }
+
+  const localBusinessJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: 'Bourn Mark',
+    legalName: '株式会社ボーンマーク',
+    url: SITE_URL,
+    description: desc,
+    telephone: COMPANY_PHONE,
+    faxNumber: COMPANY_FAX,
+    email: COMPANY_EMAIL,
+    address: organizationAddress,
+    openingHoursSpecification: OPENING_HOURS_SPEC,
+    logo: `${SITE_URL}/imgs/logo-icon.png`,
+    image: `${SITE_URL}/imgs/logo-icon.png`,
+  }
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '株式会社ボーンマーク Bourn Mark',
+    alternateName: ['Bourn Mark', '川雨流痕'],
+    url: SITE_URL,
+    description: desc,
+    publisher: { '@id': ORGANIZATION_ID },
+    inLanguage: ['ja', 'zh-Hans', 'zh-Hant', 'en'],
+  }
+
+  return { organizationJsonLd, localBusinessJsonLd, websiteJsonLd }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { parsed, locale } = await resolveRequestLocale()
+
+  const baseIcons: Metadata = {
+    metadataBase: new URL(SITE_URL),
+    authors: [{ name: '株式会社ボーンマーク Bourn Mark' }],
+    icons: {
+      icon: '/imgs/logo-icon.png',
+      shortcut: '/imgs/logo-icon.png',
+      apple: '/imgs/logo-icon.png',
+    },
+  }
+
+  if (parsed.isHome && parsed.homeLocale) {
+    return {
+      ...baseIcons,
+      ...buildHomeMetadata(parsed.homeLocale),
+    }
+  }
+
+  return {
+    ...baseIcons,
+    ...buildInnerPageMetadata(parsed.innerPath, locale),
+  }
 }
 
 export const viewport: Viewport = {
@@ -175,28 +183,16 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-const HTML_LANG_BY_LOCALE: Record<SiteLocale, string> = {
-  zh: 'zh-CN',
-  'zh-TW': 'zh-TW',
-  'zh-HK': 'zh-HK',
-  ja: 'ja',
-  en: 'en',
-}
-
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const headersList = await headers()
-  const pathname = headersList.get('x-pathname') || '/'
-  const home = getHomePathLocale(pathname)
-
-  const locale = home ? home.language : await getInitialLocale()
-  const htmlLang = home ? home.htmlLang : HTML_LANG_BY_LOCALE[locale]
+  const { locale, localeInfo } = await resolveRequestLocale()
+  const { organizationJsonLd, localBusinessJsonLd, websiteJsonLd } = buildStructuredData(locale)
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html lang={localeInfo.htmlLang} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
