@@ -1,22 +1,18 @@
-# Font policy (license / language coverage)
+# Font policy (100% Free Commercial-Use Open-Source Fonts)
 
-This project intentionally avoids paid/proprietary webfont bundling.
+This project strictly uses **SIL Open Font License 1.1 (OFL 1.1)** free commercial-use fonts only and avoids declaring proprietary system fonts in CSS or static assets.
 
-## What is actually bundled and used
+## Web UI Fonts (Self-hosted via `next/font/google` in `app/layout.tsx`)
 
-- **Bundled font file**: `public/fonts/NotoSansSC-Regular.ttf`
-  - **Font**: Noto Sans SC (Simplified Chinese)
-  - **License**: SIL Open Font License (OFL) — free for commercial use
-  - **Used for**:
-    - UI: injected via `next/font/local` in `app/layout.tsx` as CSS variable `--font-noto-sans-sc`
-    - PDF generation: used by the server-side PDF routes/templates
+All fonts are downloaded at build time and self-hosted by Next.js / Vercel (zero runtime dependency on external font CDNs):
 
-## Language coverage strategy
+- **Inter** (`--font-inter`, weights 400 / 500 / 600 / 700) — SIL OFL 1.1 (Latin / numerals)
+- **Noto Sans TC** (`--font-noto-sans-tc`, weights 400 / 500 / 600 / 700) — SIL OFL 1.1 (Primary for `zh-TW` / `zh-HK`)
+- **Noto Sans JP** (`--font-noto-sans-jp`, weights 400 / 500 / 600 / 700) — SIL OFL 1.1 (Primary for `ja`)
+- **Noto Sans SC** (`--font-noto-sans-sc`, weights 400 / 500 / 600 / 700) — SIL OFL 1.1 (Primary for `zh-CN`)
 
-- **Simplified Chinese / English**: primarily rendered with **Noto Sans SC** (bundled) plus system fallbacks.
-- **Japanese / Traditional Chinese (HK/TW)**: the UI uses the same `font-family` stack and relies on system fallbacks
-  where required glyphs are not covered by the bundled font.
+`app/globals.css` binds `--font-site-sans` according to `html[lang]` so every language renders authentic glyph shapes using 100% SIL OFL 1.1 fonts without falling back to proprietary system fonts (`PingFang`, `Microsoft YaHei`, `Hiragino`, `SimSun`, `Yu Gothic`, `Meiryo`, `MS PGothic`, `Times New Roman`, `Georgia`).
 
-If you want to fully self-host Japanese / Traditional Chinese fonts as well (still free for commercial use),
-add the corresponding Noto fonts to `public/fonts/` and extend the `next/font/local` setup in `app/layout.tsx`.
+## Server-side PDF Generation
 
+- `public/fonts/NotoSansSC-Regular.ttf` — **SIL OFL 1.1** (used by `app/api/kaiyaku/route.ts` and `pages/api/send-form.ts` via `pdf-lib` + `fontkit`).

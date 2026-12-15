@@ -125,9 +125,15 @@ export function renderKaiyakuPdfHtml(data: KaiyakuFormData) {
       <meta charset="utf-8" />
       <title>解約通知書</title>
       <style>
+        @font-face {
+          font-family: 'Noto Sans CJK Local';
+          src: url('/fonts/NotoSansSC-Regular.ttf') format('truetype');
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
         body {
-          font-family: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo',
-            -apple-system, BlinkMacSystemFont, sans-serif;
+          font-family: 'Noto Sans CJK Local', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
           font-size: 10px;
           margin: 15px 24px;
           line-height: 1.4;

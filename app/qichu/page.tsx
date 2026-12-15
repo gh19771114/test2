@@ -2556,7 +2556,7 @@ export default function QiChuPage() {
                               fontSize: 10,
                               lineHeight: 1.25,
                               fontFamily:
-                                'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                                'ui-monospace, monospace',
                               borderRadius: 10,
                               border: '1px solid rgba(15,23,42,0.14)',
                               padding: 8,
@@ -2691,7 +2691,7 @@ export default function QiChuPage() {
                           fontSize: 10,
                           lineHeight: 1.25,
                           fontFamily:
-                            'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                            'ui-monospace, monospace',
                           borderRadius: 12,
                           border: '1px solid rgba(15,23,42,0.14)',
                           padding: 10,
@@ -2731,7 +2731,7 @@ export default function QiChuPage() {
                       stage: {mobileNetworkScaledW}×{mobileNetworkScaledH} · base: {containerWidth}×{containerHeight}
                     </div>
                     {probeInfo ? (
-                      <div style={{ marginTop: 6, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' }}>
+                      <div style={{ marginTop: 6, fontFamily: 'ui-monospace, monospace' }}>
                         <div>stage: {probeInfo.stage?.exists ? `${probeInfo.stage.rect.w}×${probeInfo.stage.rect.h}` : 'none'} · {probeInfo.stage?.style?.display}/{probeInfo.stage?.style?.visibility}/{probeInfo.stage?.style?.opacity}/{probeInfo.stage?.style?.zIndex}</div>
                         <div>root: {probeInfo.scaledRoot?.exists ? `${probeInfo.scaledRoot.rect.w}×${probeInfo.scaledRoot.rect.h}` : 'none'} · {probeInfo.scaledRoot?.style?.display}/{probeInfo.scaledRoot?.style?.visibility}/{probeInfo.scaledRoot?.style?.opacity}/{probeInfo.scaledRoot?.style?.zIndex}</div>
                         <div>map: {probeInfo.map?.exists ? `${probeInfo.map.rect.w}×${probeInfo.map.rect.h}` : 'none'} · {probeInfo.map?.style?.display}/{probeInfo.map?.style?.visibility}/{probeInfo.map?.style?.opacity}/{probeInfo.map?.style?.zIndex}</div>

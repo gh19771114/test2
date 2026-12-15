@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import './globals.css'
-import localFont from 'next/font/local'
+import { Inter, Noto_Sans_JP, Noto_Sans_SC, Noto_Sans_TC } from 'next/font/google'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData'
 import { PerformanceMeasureGuard } from '@/components/PerformanceMeasureGuard'
@@ -51,17 +51,35 @@ async function resolveRequestLocale() {
   return { pathname, parsed, locale, localeInfo }
 }
 
-const notoSansSc = localFont({
-  src: [
-    {
-      path: '../public/fonts/NotoSansSC-Regular.ttf',
-      weight: '400',
-      style: 'normal',
-    },
-  ],
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
+  variable: '--font-inter',
+})
+
+const notoSansSc = Noto_Sans_SC({
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
   variable: '--font-noto-sans-sc',
 })
+
+const notoSansTc = Noto_Sans_TC({
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-sans-tc',
+})
+
+const notoSansJp = Noto_Sans_JP({
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-sans-jp',
+})
+
+const FONT_VARIABLES = `${inter.variable} ${notoSansSc.variable} ${notoSansTc.variable} ${notoSansJp.variable}`
 
 const COMPANY_PHONE = '+81-3-6661-7745'
 const COMPANY_FAX = '+81-3-6661-7744'
@@ -192,7 +210,7 @@ export default async function RootLayout({
   const { organizationJsonLd, localBusinessJsonLd, websiteJsonLd } = buildStructuredData(locale)
 
   return (
-    <html lang={localeInfo.htmlLang} suppressHydrationWarning>
+    <html lang={localeInfo.htmlLang} className={FONT_VARIABLES} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -211,7 +229,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${notoSansSc.variable} antialiased font-sans`}
+        className="antialiased font-sans"
         suppressHydrationWarning
       >
         <LanguageProvider initialLocale={locale}>
