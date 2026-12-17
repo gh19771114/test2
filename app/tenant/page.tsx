@@ -5,9 +5,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Phone, CreditCard, FileText, Shield, Wrench } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 export default function TenantPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <PageLayout>
       <section className="relative pt-20 md:pt-28 pb-8 md:pb-16 bg-gradient-to-br from-blue-800 via-blue-700 to-navy-800 overflow-hidden">
@@ -85,7 +86,7 @@ export default function TenantPage() {
                 <h2 className="text-lg md:text-xl font-semibold text-navy-900 mb-1 md:mb-2">{t('tenant.services.termination.title')}</h2>
                 <p className="text-sm md:text-base text-gray-700 leading-relaxed">{t('tenant.services.termination.description')}</p>
                 <Link
-                  href="/tenant/kaiyaku"
+                  href={localizePath('/tenant/kaiyaku', language)}
                   className="inline-flex items-center gap-2 mt-2 md:mt-3 font-semibold text-base md:text-lg rounded-lg px-5 py-3 bg-navy-600 text-white border border-navy-700 shadow-md hover:bg-blue-600 hover:border-blue-500 hover:shadow-lg active:bg-blue-700 transition-all duration-200"
                 >
                   {t('tenant.services.termination.link')}

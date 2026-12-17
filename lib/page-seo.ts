@@ -479,7 +479,12 @@ function resolveInnerPageSeo(
         item.title ||
         slug
       const content = tLocale(locale, `news.items.${slug}.content`) || item.content
-      return { title, description: cleanExcerpt(content) || DEFAULT_DESC_BY_LOCALE[locale] }
+      const isJaOnly = item.displayLocales?.length === 1 && item.displayLocales[0] === 'ja'
+      return {
+        title,
+        description: cleanExcerpt(content) || DEFAULT_DESC_BY_LOCALE[locale],
+        ...(isJaOnly ? { singleCanonical: `${SITE_URL}/jp/news/${slug}` } : {}),
+      }
     }
   }
 
@@ -559,9 +564,11 @@ export function buildInnerPageMetadata(innerPath: string, locale: AppLanguage): 
         ? `${resolved.title} | ${brand}`
         : `${resolved.title}｜${brand}`
 
+  // 繁中内页统一以 /zh-tw 为规范网址（/zh-hk 保留独立首页，但内页 canonical 归口至 /zh-tw 防止港台内页判重）
+  const canonicalPrefix = locale === 'zh-HK' && cleanInner !== '/' ? '/zh-tw' : localeInfo.prefix
   const canonical =
     resolved.singleCanonical ||
-    `${SITE_URL}${localeInfo.prefix}${cleanInner === '/' ? '' : cleanInner}`
+    `${SITE_URL}${canonicalPrefix}${cleanInner === '/' ? '' : cleanInner}`
 
   const ogImages = resolved.ogImage
     ? [{ url: resolved.ogImage, alt: fullTitle }]

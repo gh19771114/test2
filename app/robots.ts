@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/tenant/kaiyaku/preview'],
+        disallow: ['/api/', '/tenant/kaiyaku/preview', '/*/tenant/kaiyaku/preview'],
       },
     ],
     sitemap: `${CANONICAL_HOST}/sitemap.xml`,

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import PageLayout from '@/components/PageLayout'
 import Image from 'next/image'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 import {
   convertToJapanesePayload,
   reasonKeyForI18n,
@@ -72,13 +73,13 @@ export default function TerminationPreviewPage() {
         }
       } catch (e) {
         console.error('Failed to parse form data:', e)
-        router.push('/tenant/kaiyaku')
+        router.push(localizePath('/tenant/kaiyaku', language))
       }
     } else {
       // 没有数据就返回主申请页
-      router.push('/tenant/kaiyaku')
+      router.push(localizePath('/tenant/kaiyaku', language))
     }
-  }, [router])
+  }, [router, language])
 
   // Render Turnstile only if site key configured (and formData is ready)
   useEffect(() => {
@@ -340,7 +341,7 @@ export default function TerminationPreviewPage() {
   }
 
   const handleBack = () => {
-    router.push('/tenant/kaiyaku')
+    router.push(localizePath('/tenant/kaiyaku', language))
   }
 
   if (!formData) {

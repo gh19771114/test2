@@ -287,7 +287,7 @@ export default function WuYePage() {
 
             {/* 资产维护&增值服务 - 右侧大方块（移动端更紧凑、更统一） */}
             <Link
-              href="/wuye/zengzhi"
+              href={localizePath('/wuye/zengzhi', language)}
               className="relative block overflow-hidden rounded-3xl border-2 border-purple-200 shadow-xl hover:shadow-2xl transition-all duration-300"
               aria-label={t('wuye.zengzhi.title')}
               data-wuye-appreciation="true"
@@ -452,7 +452,7 @@ export default function WuYePage() {
           <p className={`text-gray-200 max-w-2xl mx-auto mb-6 leading-relaxed ${language === 'ja' ? 'whitespace-pre-line' : ''}`}>
             {t('wuye.cta.description')}
           </p>
-          <a href="/#contact" className="btn-primary inline-flex items-center gap-2">
+          <a href={localizePath('/#contact', language)} className="btn-primary inline-flex items-center gap-2">
             {t('wuye.cta.button')}
           </a>
         </div>

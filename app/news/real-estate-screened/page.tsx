@@ -5,11 +5,12 @@ import PageLayout from '@/components/PageLayout'
 import Link from 'next/link'
 import { ArrowLeft, ExternalLink, Rss } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 type RssItem = { title: string; link: string; date: string; source: string }
 
 export default function RealEstateScreenedPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [items, setItems] = useState<RssItem[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -27,7 +28,7 @@ export default function RealEstateScreenedPage() {
         <section className="relative pt-24 md:pt-28 pb-6 md:pb-10 bg-gradient-to-br from-blue-50 to-white">
           <div className="container-custom px-4">
             <Link
-              href="/news"
+              href={localizePath('/news', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -87,7 +88,7 @@ export default function RealEstateScreenedPage() {
 
             <div className="mt-8 pt-6 border-t border-gray-200">
               <Link
-                href="/news"
+                href={localizePath('/news', language)}
                 className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

@@ -132,15 +132,20 @@ export const HOME_SEO: Record<HomeLocale, HomeSeoConfig> = {
 }
 
 export function hreflangAlternateLanguages(innerPath = '/'): Record<string, string> {
-  const cleanInner = innerPath === '/' ? '' : innerPath.startsWith('/') ? innerPath : `/${innerPath}`
-  return {
+  const isHome = !innerPath || innerPath === '/'
+  const cleanInner = isHome ? '' : innerPath.startsWith('/') ? innerPath : `/${innerPath}`
+  const langs: Record<string, string> = {
     ja: `${SITE_URL}/jp${cleanInner}`,
     en: `${SITE_URL}/en${cleanInner}`,
     'zh-CN': `${SITE_URL}/zh-cn${cleanInner}`,
     'zh-TW': `${SITE_URL}/zh-tw${cleanInner}`,
-    'zh-HK': `${SITE_URL}/zh-hk${cleanInner}`,
-    'x-default': `${SITE_URL}/jp${cleanInner}`,
   }
+  // 仅五语言首页保留 zh-HK 独立版本；内页繁中版本统一收口至 zh-TW，避免港台内页高度相似互相判重
+  if (isHome) {
+    langs['zh-HK'] = `${SITE_URL}/zh-hk`
+  }
+  langs['x-default'] = `${SITE_URL}/jp${cleanInner}`
+  return langs
 }
 
 export function buildHomeMetadata(locale: HomeLocale): Metadata {

@@ -44,7 +44,8 @@ async function resolveRequestLocale() {
   const pathname = headersList.get('x-pathname') || '/'
   const parsed = parseLocalePath(pathname)
   const locale: SiteLocale =
-    parsed.innerPath === '/customer-harassment'
+    parsed.innerPath === '/customer-harassment' ||
+    parsed.innerPath === '/news/2026-07-09-impersonation-email-alert'
       ? 'ja'
       : parsed.language ?? resolveFallbackLocale(headersList)
   const localeInfo = getLocaleInfoByLanguage(locale)

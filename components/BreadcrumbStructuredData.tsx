@@ -58,15 +58,28 @@ export function BreadcrumbStructuredData() {
         name: homeName,
         item: homeUrl,
       },
-      ...innerSegments.map((segment, index) => {
-        const subPath = '/' + innerSegments.slice(0, index + 1).join('/')
-        return {
-          '@type': 'ListItem',
-          position: index + 2,
-          name: getSegmentName(segment),
-          item: `${SITE_URL}${prefix}${subPath}`,
-        }
-      }),
+      ...innerSegments
+        .map((segment, index) => {
+          const subPath = '/' + innerSegments.slice(0, index + 1).join('/')
+          // 跳过本身无独立页面的中间目录（如 /company、/news/rss），避免 Googlebot 按面包屑抓出 404
+          if (
+            (subPath === '/company' || subPath === '/news/rss') &&
+            index < innerSegments.length - 1
+          ) {
+            return null
+          }
+          return {
+            '@type': 'ListItem',
+            position: 0,
+            name: getSegmentName(segment),
+            item: `${SITE_URL}${prefix}${subPath}`,
+          }
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null)
+        .map((item, idx) => ({
+          ...item,
+          position: idx + 2,
+        })),
     ]
 
     return {

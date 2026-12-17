@@ -57,7 +57,8 @@ export default function NewsListPage() {
 
   const isPinnedItem = (news: LatestItem) => 'isPinned' in news && news.isPinned === true
   const getPinnedOrder = (news: LatestItem) => ('pinnedOrder' in news && typeof news.pinnedOrder === 'number' ? news.pinnedOrder : 999)
-  const sortedNews = [...items].sort((a, b) => {
+  const visibleItems = items.filter((item) => !('displayLocales' in item) || !item.displayLocales?.length || item.displayLocales.includes(language))
+  const sortedNews = [...visibleItems].sort((a, b) => {
     const aPinned = isPinnedItem(a)
     const bPinned = isPinnedItem(b)
     if (aPinned !== bPinned) return aPinned ? -1 : 1
@@ -75,7 +76,7 @@ export default function NewsListPage() {
         <section className="relative md:pt-28 md:pb-16 bg-gradient-to-br from-blue-50 to-white" style={{ paddingTop: '5rem', paddingBottom: '1rem' }}>
           <div className="container-custom" style={{ paddingTop: '1rem' }}>
             <Link
-              href="/"
+              href={localizePath('/', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Calendar, ArrowLeft, ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useRssTranslations } from '@/hooks/useRssTranslations'
+import { localizePath } from '@/lib/locale-routing'
 
 export type RssItem = {
   title: string
@@ -14,7 +15,7 @@ export type RssItem = {
 }
 
 export default function RssNewsClient({ item, id }: { item: RssItem; id: string }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { getTitle: getRssTitle, getSummary: getRssSummary } = useRssTranslations()
   const localizedTitle = getRssTitle(id, t(`news.rss.${id}.title`, { defaultValue: item.title }))
   const localizedSummary = getRssSummary(id, t(`news.rss.${id}.summary`, { defaultValue: '' }))
@@ -27,7 +28,7 @@ export default function RssNewsClient({ item, id }: { item: RssItem; id: string 
       <article className="min-h-screen">
         <section className="relative md:pt-28 md:pb-16 bg-gradient-to-br from-blue-50 to-white" style={{ paddingTop: '5rem', paddingBottom: '1rem' }}>
           <div className="container-custom" style={{ paddingTop: '1rem' }}>
-            <Link href="/news" className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors" style={{ marginBottom: '0.75rem' }}>
+            <Link href={localizePath('/news', language)} className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 md:mb-6 transition-colors" style={{ marginBottom: '0.75rem' }}>
               <ArrowLeft className="w-4 h-4" />
               <span>{backLabel}</span>
             </Link>
@@ -53,7 +54,7 @@ export default function RssNewsClient({ item, id }: { item: RssItem; id: string 
               {readOriginal}
             </a>
             <div className="md:mt-12 md:pt-8 border-t border-gray-200" style={{ marginTop: '1rem', paddingTop: '1rem' }}>
-              <Link href="/news" className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors">
+              <Link href={localizePath('/news', language)} className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors">
                 <ArrowLeft className="w-4 h-4" />
                 <span>{backLabel}</span>
               </Link>

@@ -55,10 +55,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const buildAlternates = (innerPath: string, allowedLanguages?: string[]) => {
     const clean = normalizeRoutePath(innerPath)
-    const suffix = clean === '/' ? '' : clean
+    const isHome = clean === '/'
+    const suffix = isHome ? '' : clean
+    const defaultLocales = isHome
+      ? LOCALE_ROUTE_TABLE
+      : LOCALE_ROUTE_TABLE.filter((loc) => loc.language !== 'zh-HK')
     const locales = allowedLanguages?.length
-      ? LOCALE_ROUTE_TABLE.filter((loc) => allowedLanguages.includes(loc.language))
-      : LOCALE_ROUTE_TABLE
+      ? defaultLocales.filter((loc) => allowedLanguages.includes(loc.language))
+      : defaultLocales
 
     const languages: Record<string, string> = {}
     for (const loc of locales) {
@@ -103,10 +107,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   ) => {
     const clean = normalizeRoutePath(innerPath)
-    const suffix = clean === '/' ? '' : clean
+    const isHome = clean === '/'
+    const suffix = isHome ? '' : clean
+    // 首页保留全部 5 语种（含差异化香港首页 /zh-hk）；内页仅输出 4 套主语种（jp/en/zh-cn/zh-tw），避免 /zh-hk 与 /zh-tw 内页重复竞争
+    const defaultLocales = isHome
+      ? LOCALE_ROUTE_TABLE
+      : LOCALE_ROUTE_TABLE.filter((loc) => loc.language !== 'zh-HK')
     const locales = opts?.allowedLanguages?.length
-      ? LOCALE_ROUTE_TABLE.filter((loc) => opts.allowedLanguages!.includes(loc.language))
-      : LOCALE_ROUTE_TABLE
+      ? defaultLocales.filter((loc) => opts.allowedLanguages!.includes(loc.language))
+      : defaultLocales
     const alternates = locales.length > 1 ? buildAlternates(clean, opts?.allowedLanguages) : undefined
     const lastModified = opts?.lastModified || STATIC_CONTENT_LASTMOD
 

@@ -5,11 +5,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { MapPin, Building2, Train, TrendingUp, Clock, ArrowLeft, X } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 import { useEffect, useState, useRef } from 'react'
 import MaimaiPhotosMap from '@/components/MaimaiPhotosMap'
 
 export default function LionsHigashiGinza2FPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const p = t('maimai.propertyDetail.properties.lions-higashiginza-2f', { returnObjects: true }) as any
   const labels = t('maimai.propertyDetail.labels', { returnObjects: true }) as any
   const categories = t('maimai.propertyDetail.categories', { returnObjects: true }) as any
@@ -112,7 +113,7 @@ export default function LionsHigashiGinza2FPage() {
           <div className="container-custom">
             <div className="mx-auto max-w-6xl">
               <Link
-                href="/maimai"
+                href={localizePath('/maimai', language)}
                 className="mb-6 inline-flex items-center gap-2 rounded-lg bg-white/80 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-white hover:text-slate-900 shadow-sm"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -400,7 +401,7 @@ export default function LionsHigashiGinza2FPage() {
           <div className="container-custom">
             <div className="mx-auto max-w-6xl flex justify-center">
               <Link
-                href="/maimai"
+                href={localizePath('/maimai', language)}
                 className="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-6 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900 shadow-sm"
               >
                 <ArrowLeft className="h-4 w-4" />

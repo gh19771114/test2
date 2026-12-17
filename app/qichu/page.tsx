@@ -46,6 +46,7 @@ const QICHU_IPAD_LAYOUT_PRESET: Partial<Record<string, QichuLayoutRect[]>> = {
 }
 import { useLanguage } from '@/contexts/LanguageContext'
 import { caseImages, caseDates } from '@/lib/casesData'
+import { localizePath } from '@/lib/locale-routing'
 
 const relatedServiceIcons = [Store, Palette, Monitor, Sparkles, Megaphone]
 
@@ -3807,7 +3808,7 @@ export default function QiChuPage() {
             <p className="text-sm md:text-base text-gray-200 max-w-2xl mx-auto mb-5 md:mb-6 leading-relaxed">
               {t('qichu.cta.description')}
             </p>
-            <a href="/#contact" className="btn-primary inline-flex items-center gap-2 text-sm md:text-base px-6 md:px-8 py-2.5 md:py-3">
+            <a href={localizePath('/#contact', language)} className="btn-primary inline-flex items-center gap-2 text-sm md:text-base px-6 md:px-8 py-2.5 md:py-3">
               {t('qichu.cta.button')}
             </a>
           </div>

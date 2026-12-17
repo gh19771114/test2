@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { latestNews } from '@/lib/knowledge'
+import { localizePath } from '@/lib/locale-routing'
 
 type Props = {
   limit?: number
@@ -12,7 +13,7 @@ type Props = {
 }
 
 export default function CompanyActivitiesPanel({ limit = 8, className = '' }: Props) {
-  const { t, tTitle } = useLanguage()
+  const { t, tTitle, language } = useLanguage()
 
   const activities = useMemo(() => {
     const sorted = [...latestNews].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -30,7 +31,7 @@ export default function CompanyActivitiesPanel({ limit = 8, className = '' }: Pr
     return (
       <Link
         key={item.slug}
-        href={`/news/${item.slug}`}
+        href={localizePath(`/news/${item.slug}`, language)}
         className="flex gap-3 px-6 py-3 hover:bg-gray-50 transition-colors"
       >
         <div className="relative w-20 h-14 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">

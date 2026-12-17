@@ -22,6 +22,7 @@ import {
   Minus,
 } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 import {
   landPriceTrend as landPriceTrendData,
   marketOpportunities as marketOpportunitiesData,
@@ -332,7 +333,7 @@ function FundingChart({ sources }: { sources: { name: string; value: number; des
 }
 
 export default function RealEstateOutlookPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const landChartLabels = (t('outlook.landChart.labels', { returnObjects: true }) as string[]) || landPriceTrendData.map((d) => d.label)
   const landPriceTrend = useMemo(
     () => landPriceTrendData.map((d, i) => ({ ...d, label: landChartLabels[i] ?? d.label })),
@@ -379,7 +380,7 @@ export default function RealEstateOutlookPage() {
           <div className="container-custom px-4 relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
             <div>
               <Link
-                href="/news"
+                href={localizePath('/news', language)}
                 className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-2 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -603,14 +604,14 @@ export default function RealEstateOutlookPage() {
           {/* 底部导航 */}
           <div className="pt-4 border-t border-gray-200 flex flex-wrap gap-4">
             <Link
-              href="/news/real-estate-market"
+              href={localizePath('/news/real-estate-market', language)}
               className="inline-flex items-center gap-2 text-base text-navy-700 hover:text-navy-900 font-medium transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               {t('outlook.nav.toNewsList')}
             </Link>
             <Link
-              href="/news"
+              href={localizePath('/news', language)}
               className="inline-flex items-center gap-2 text-base text-gray-600 hover:text-navy-800 transition-colors"
             >
               {t('outlook.nav.backToNews')}

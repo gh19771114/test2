@@ -7,6 +7,7 @@ import { ArrowLeft, ExternalLink, ChevronDown, ChevronUp, Image as ImageIcon, Rs
 import { getFilteredJapanRealEstateNews } from '@/data/japanRealEstateNews'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useRssTranslations } from '@/hooks/useRssTranslations'
+import { localizePath } from '@/lib/locale-routing'
 
 type RssItem = { id?: string; title: string; link: string; date: string; source: string }
 
@@ -23,7 +24,7 @@ function toIdFromLink(link: string): string {
 }
 
 export default function JapanRealEstateNewsPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { getTitle: getRssTitle } = useRssTranslations()
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [rssItems, setRssItems] = useState<RssItem[]>([])
@@ -56,7 +57,7 @@ export default function JapanRealEstateNewsPage() {
         <section className="relative pt-24 md:pt-28 pb-6 md:pb-10 bg-gradient-to-br from-blue-50 to-white">
           <div className="container-custom px-4">
             <Link
-              href="/news"
+              href={localizePath('/news', language)}
               className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -69,7 +70,7 @@ export default function JapanRealEstateNewsPage() {
               {t('news.realEstateMarket.pageDesc', { defaultValue: '仅显示近三个月内的新闻；已排除正文过短（仅一两句话）、公司人事任命类条目；下方 RSS 列表会尽量排除需登录/付费才能看全文的链接（通过访问链接检测）。标题、时间、出处、链接及正文与正文内图片，点击行可展开查看全文与相关图片。' })}
             </p>
             <Link
-              href="/news/real-estate-outlook"
+              href={localizePath('/news/real-estate-outlook', language)}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-navy-700 text-white px-4 py-2 text-sm font-medium hover:bg-navy-600 transition-colors"
             >
               {t('news.realEstateMarket.outlookLink', { defaultValue: '查看近期动向与未来预期解读' })}
@@ -227,7 +228,7 @@ export default function JapanRealEstateNewsPage() {
 
             <div className="mt-8 pt-6 border-t border-gray-200">
               <Link
-                href="/news"
+                href={localizePath('/news', language)}
                 className="inline-flex items-center gap-2 text-navy-700 hover:text-navy-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />

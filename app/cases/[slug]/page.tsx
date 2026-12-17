@@ -7,6 +7,7 @@ import { useEffect, useState, useMemo } from 'react'
 import PageLayout from '@/components/PageLayout'
 import { Calendar, MapPin, Tag, ArrowLeft, Building2, DollarSign, TrendingUp } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { localizePath } from '@/lib/locale-routing'
 
 // 金属光泽灰色背景样式
 const metallicGrayStyle = {
@@ -306,7 +307,7 @@ export default function CaseDetailPage() {
         <div className="container-custom py-20 text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">{t('cases.notFound.title')}</h1>
           <p className="text-gray-600 mb-6">{t('cases.notFound.message')}</p>
-          <Link href="/cases" className="btn-primary inline-flex items-center gap-2">
+          <Link href={localizePath('/cases', language)} className="btn-primary inline-flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             {t('cases.notFound.back')}
           </Link>
@@ -321,7 +322,7 @@ export default function CaseDetailPage() {
         <div className="container-custom py-20 text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">{t('cases.notFound.title')}</h1>
           <p className="text-gray-600 mb-6">{t('cases.notFound.message')}</p>
-          <Link href="/cases" className="btn-primary inline-flex items-center gap-2">
+          <Link href={localizePath('/cases', language)} className="btn-primary inline-flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             {t('cases.notFound.back')}
           </Link>
@@ -348,7 +349,7 @@ export default function CaseDetailPage() {
           </div>
           <div className="relative z-10 container-custom">
             <Link
-              href="/cases"
+              href={localizePath('/cases', language)}
               className="inline-flex items-center gap-2 text-blue-200 hover:text-white mb-4 transition-colors"
             >
               <ArrowLeft size={20} />
@@ -497,7 +498,7 @@ export default function CaseDetailPage() {
                     {t('cases.detail.cta.description')}
                   </p>
                   <Link
-                    href="/#contact"
+                    href={localizePath('/#contact', language)}
                     className="block w-full bg-white text-blue-600 text-center font-semibold py-3 rounded-lg hover:bg-blue-50 transition-colors"
                   >
                     {t('cases.detail.cta.button')}
